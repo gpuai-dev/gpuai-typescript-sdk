@@ -39,6 +39,13 @@ export interface JobGpuTypes {
      * @memberof JobGpuTypes
      */
     complete: boolean;
+    /**
+     * True when `available_now` is a live answer that submit acts on: a job for a type that is not available now (or, with only `min_vram_gb`, when no available type is that large) is refused with 422 unless it sets `wait_for_capacity`. False when the stock could not be read just now: nothing is then refused for capacity.
+     * 
+     * @type {boolean}
+     * @memberof JobGpuTypes
+     */
+    capacityChecked?: boolean;
 }
 
 /**
@@ -62,6 +69,7 @@ export function JobGpuTypesFromJSONTyped(json: any, ignoreDiscriminator: boolean
         
         'data': ((json['data'] as Array<any>).map(JobGpuTypesDataInnerFromJSON)),
         'complete': json['complete'],
+        'capacityChecked': json['capacity_checked'] == null ? undefined : json['capacity_checked'],
     };
 }
 
@@ -78,6 +86,7 @@ export function JobGpuTypesToJSONTyped(value?: JobGpuTypes | null, ignoreDiscrim
         
         'data': ((value['data'] as Array<any>).map(JobGpuTypesDataInnerToJSON)),
         'complete': value['complete'],
+        'capacity_checked': value['capacityChecked'],
     };
 }
 

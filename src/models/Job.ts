@@ -158,6 +158,13 @@ export interface Job {
      */
     trialFunded?: boolean;
     /**
+     * The job was submitted with `wait_for_capacity`: it waits for a machine of its type for up to 24 hours instead of being refused or failed for lack of capacity.
+     * 
+     * @type {boolean}
+     * @memberof Job
+     */
+    waitForCapacity?: boolean;
+    /**
      * `queued` is waiting for a GPU, `assigned` has a GPU and is about to start, `running` is running. `succeeded`, `failed` and `cancelled` are final. A job that is retried goes back to `queued`.
      * 
      * @type {JobStatusEnum}
@@ -454,6 +461,7 @@ export function JobFromJSONTyped(json: any, ignoreDiscriminator: boolean): Job {
         'maxRetries': json['max_retries'],
         'maxPricePerHour': json['max_price_per_hour'],
         'trialFunded': json['trial_funded'] == null ? undefined : json['trial_funded'],
+        'waitForCapacity': json['wait_for_capacity'] == null ? undefined : json['wait_for_capacity'],
         'status': json['status'],
         'statusReason': json['status_reason'],
         'cancelRequested': json['cancel_requested'],
@@ -515,6 +523,7 @@ export function JobToJSONTyped(value?: Job | null, ignoreDiscriminator: boolean 
         'max_retries': value['maxRetries'],
         'max_price_per_hour': value['maxPricePerHour'],
         'trial_funded': value['trialFunded'],
+        'wait_for_capacity': value['waitForCapacity'],
         'status': value['status'],
         'status_reason': value['statusReason'],
         'cancel_requested': value['cancelRequested'],

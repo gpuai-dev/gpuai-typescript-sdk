@@ -32,7 +32,7 @@ export interface JobGpuTypesDataInner {
      */
     vramGb: number;
     /**
-     * True when a supplier that runs jobs had a one-GPU machine of this type to rent at the last catalog read, a few minutes ago. False means it was only seen earlier: a job for it is accepted and waits for one.
+     * True when a supplier that runs jobs had a one-GPU machine of this type to rent at the last catalog read, a few minutes ago, and recent launches of it were not refused. When `capacity_checked` is true, a job for a type that is not available now is refused unless it sets `wait_for_capacity`.
      * 
      * @type {boolean}
      * @memberof JobGpuTypesDataInner

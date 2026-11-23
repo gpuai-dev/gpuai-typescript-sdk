@@ -152,11 +152,24 @@ export interface JobCreate {
      */
     maxPricePerHour?: number | null;
     /**
+     * Queue the job even when no machine of its GPU type is available right now (`available_now` false in `GET /jobs/gpu-types`), and keep it waiting for one for up to 24 hours. Without it such a job is refused with 422 and the nearest type that is available, and a queued job whose machine launches keep being refused for lack of capacity fails within a few minutes.
+     * 
+     * @type {boolean}
+     * @memberof JobCreate
+     */
+    waitForCapacity?: boolean;
+    /**
      * Names of organization secrets (POST /secrets) the job's container receives as environment variables of the same names. Values are never in a response or a log. Returns 422 `validation_failed` when a name does not exist or secrets are not enabled on this deployment.
      * @type {Array<string>}
      * @memberof JobCreate
      */
     secrets?: Array<string>;
+    /**
+     * The id of a file uploaded with POST /jobs/inputs. When the job starts it gets a short-lived URL of the file in `GPUAI_INPUT_URL` and its name in `GPUAI_INPUT_NAME`. A file is read by one job only. Returns 422 `validation_failed` when the file was not uploaded, has expired, is already used, or job files are not enabled on this deployment.
+     * @type {string}
+     * @memberof JobCreate
+     */
+    inputFile?: string;
 }
 
 
@@ -205,7 +218,9 @@ export function JobCreateFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'checkpointPath': json['checkpoint_path'] == null ? undefined : json['checkpoint_path'],
         'maxRetries': json['max_retries'] === undefined ? undefined : json['max_retries'] === null ? null : json['max_retries'],
         'maxPricePerHour': json['max_price_per_hour'] === undefined ? undefined : json['max_price_per_hour'] === null ? null : json['max_price_per_hour'],
+        'waitForCapacity': json['wait_for_capacity'] == null ? undefined : json['wait_for_capacity'],
         'secrets': json['secrets'] == null ? undefined : json['secrets'],
+        'inputFile': json['input_file'] == null ? undefined : json['input_file'],
     };
 }
 
@@ -238,7 +253,9 @@ export function JobCreateToJSONTyped(value?: JobCreate | null, ignoreDiscriminat
         'checkpoint_path': value['checkpointPath'],
         'max_retries': value['maxRetries'],
         'max_price_per_hour': value['maxPricePerHour'],
+        'wait_for_capacity': value['waitForCapacity'],
         'secrets': value['secrets'],
+        'input_file': value['inputFile'],
     };
 }
 

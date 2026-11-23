@@ -24,7 +24,9 @@ Name | Type
 `checkpointPath` | string
 `maxRetries` | number
 `maxPricePerHour` | number
+`waitForCapacity` | boolean
 `secrets` | Array&lt;string&gt;
+`inputFile` | string
 
 ## Example
 
@@ -51,7 +53,9 @@ const example = {
   "checkpointPath": null,
   "maxRetries": null,
   "maxPricePerHour": null,
+  "waitForCapacity": null,
   "secrets": null,
+  "inputFile": null,
 } satisfies JobCreate
 
 console.log(example)

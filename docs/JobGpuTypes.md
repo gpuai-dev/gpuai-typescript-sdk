@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `data` | [Array&lt;JobGpuTypesDataInner&gt;](JobGpuTypesDataInner.md)
 `complete` | boolean
+`capacityChecked` | boolean
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { JobGpuTypes } from '@gpuai/sdk'
 const example = {
   "data": null,
   "complete": null,
+  "capacityChecked": null,
 } satisfies JobGpuTypes
 
 console.log(example)

@@ -1,4 +1,4 @@
-# @gpuai/sdk@0.5.8
+# @gpuai/sdk@0.5.9
 
 A TypeScript SDK client for the api.gpu.ai API.
 
@@ -61,14 +61,18 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *AutolaunchApi* | [**disarmAutolaunchRule**](docs/AutolaunchApi.md#disarmautolaunchrule) | **PATCH** /autolaunch-rules/{id} | Disarm an auto-launch rule
 *AutolaunchApi* | [**getAutolaunchRule**](docs/AutolaunchApi.md#getautolaunchrule) | **GET** /autolaunch-rules/{id} | Get an auto-launch rule
 *AutolaunchApi* | [**listAutolaunchRules**](docs/AutolaunchApi.md#listautolaunchrules) | **GET** /autolaunch-rules | List auto-launch rules
+*BillingApi* | [**createCardCheckout**](docs/BillingApi.md#createcardcheckoutoperation) | **POST** /billing/deposits/card/checkout | Top up the balance with Stripe Checkout
+*BillingApi* | [**createCardDeposit**](docs/BillingApi.md#createcarddepositoperation) | **POST** /billing/deposits/card | Top up the balance by charging a saved card
 *BillingApi* | [**createCryptoDeposit**](docs/BillingApi.md#createcryptodepositoperation) | **POST** /billing/deposits/crypto | Create a stablecoin deposit
 *BillingApi* | [**downloadInvoicePdf**](docs/BillingApi.md#downloadinvoicepdf) | **GET** /billing/invoices/{id}/pdf | Download an invoice PDF
 *BillingApi* | [**getBalance**](docs/BillingApi.md#getbalance) | **GET** /billing/balance | Get the org credit balance
 *BillingApi* | [**getBillingDetails**](docs/BillingApi.md#getbillingdetails) | **GET** /billing/details | Get billing details
+*BillingApi* | [**getCardDeposit**](docs/BillingApi.md#getcarddeposit) | **GET** /billing/deposits/card/{id} | Get a card deposit\&#39;s status
 *BillingApi* | [**getDeposit**](docs/BillingApi.md#getdeposit) | **GET** /billing/deposits/{id} | Get one stablecoin deposit
 *BillingApi* | [**getSpendingLimit**](docs/BillingApi.md#getspendinglimit) | **GET** /billing/spending-limit | Get the org spending limit
 *BillingApi* | [**listDeposits**](docs/BillingApi.md#listdeposits) | **GET** /billing/deposits | List stablecoin deposits
 *BillingApi* | [**listInvoices**](docs/BillingApi.md#listinvoices) | **GET** /billing/invoices | List invoices
+*BillingApi* | [**listPaymentMethods**](docs/BillingApi.md#listpaymentmethods) | **GET** /billing/payment-methods | List saved cards
 *BillingApi* | [**updateBillingDetails**](docs/BillingApi.md#updatebillingdetailsoperation) | **PATCH** /billing/details | Update billing details
 *BillingApi* | [**updateSpendingLimit**](docs/BillingApi.md#updatespendinglimitoperation) | **PUT** /billing/spending-limit | Set the org spending limit
 *CommunityApi* | [**delistCommunityMachine**](docs/CommunityApi.md#delistcommunitymachine) | **POST** /community/machines/{id}/delist | Delist a Community Cloud machine
@@ -125,8 +129,10 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *InstancesApi* | [**updateInstance**](docs/InstancesApi.md#updateinstanceoperation) | **PATCH** /instances/{id} | Update an instance (rename only in v1)
 *JobsApi* | [**cancelJob**](docs/JobsApi.md#canceljob) | **POST** /jobs/{id}/cancel | Cancel a job
 *JobsApi* | [**createJob**](docs/JobsApi.md#createjob) | **POST** /jobs | Submit a job
+*JobsApi* | [**createJobInput**](docs/JobsApi.md#createjobinput) | **POST** /jobs/inputs | Upload a file for a job to read
 *JobsApi* | [**getJob**](docs/JobsApi.md#getjob) | **GET** /jobs/{id} | Get a job
 *JobsApi* | [**getJobLogs**](docs/JobsApi.md#getjoblogs) | **GET** /jobs/{id}/logs | Read a job\&#39;s output
+*JobsApi* | [**getJobOutputs**](docs/JobsApi.md#getjoboutputs) | **GET** /jobs/{id}/outputs | Download what a job wrote to /outputs
 *JobsApi* | [**getJobTelemetry**](docs/JobsApi.md#getjobtelemetry) | **GET** /jobs/{id}/telemetry | Read a job\&#39;s GPU memory telemetry
 *JobsApi* | [**getJobTrial**](docs/JobsApi.md#getjobtrial) | **GET** /jobs/trial | Whether this organization\&#39;s first jobs are free
 *JobsApi* | [**listJobGpuTypes**](docs/JobsApi.md#listjobgputypes) | **GET** /jobs/gpu-types | List the GPU types a job can run on
@@ -172,6 +178,9 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [AutolaunchRulePage](docs/AutolaunchRulePage.md)
 - [Balance](docs/Balance.md)
 - [BillingDetails](docs/BillingDetails.md)
+- [CardDeposit](docs/CardDeposit.md)
+- [CardDepositStatus](docs/CardDepositStatus.md)
+- [CardDepositStatusMatch](docs/CardDepositStatusMatch.md)
 - [ChatChoice](docs/ChatChoice.md)
 - [ChatCompletionRequest](docs/ChatCompletionRequest.md)
 - [ChatCompletionRequestToolChoice](docs/ChatCompletionRequestToolChoice.md)
@@ -189,6 +198,8 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [CommunityMachineDelistResult](docs/CommunityMachineDelistResult.md)
 - [CommunityMachineRegistration](docs/CommunityMachineRegistration.md)
 - [CommunitySupplier](docs/CommunitySupplier.md)
+- [CreateCardCheckoutRequest](docs/CreateCardCheckoutRequest.md)
+- [CreateCardDepositRequest](docs/CreateCardDepositRequest.md)
 - [CreateCryptoDepositRequest](docs/CreateCryptoDepositRequest.md)
 - [CreateFineTuningJobRequest](docs/CreateFineTuningJobRequest.md)
 - [CreateFineTuningJobRequestGpuai](docs/CreateFineTuningJobRequestGpuai.md)
@@ -259,8 +270,12 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [JobCreateRepo](docs/JobCreateRepo.md)
 - [JobGpuTypes](docs/JobGpuTypes.md)
 - [JobGpuTypesDataInner](docs/JobGpuTypesDataInner.md)
+- [JobInput](docs/JobInput.md)
+- [JobInputCreate](docs/JobInputCreate.md)
 - [JobLogChunk](docs/JobLogChunk.md)
 - [JobLogs](docs/JobLogs.md)
+- [JobOutputFile](docs/JobOutputFile.md)
+- [JobOutputs](docs/JobOutputs.md)
 - [JobPage](docs/JobPage.md)
 - [JobSharingHint](docs/JobSharingHint.md)
 - [JobTelemetry](docs/JobTelemetry.md)
@@ -268,6 +283,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [JobTrial](docs/JobTrial.md)
 - [ListCommunityMachines200Response](docs/ListCommunityMachines200Response.md)
 - [ListDeposits200Response](docs/ListDeposits200Response.md)
+- [ListPaymentMethods200Response](docs/ListPaymentMethods200Response.md)
 - [ListRegistryCredentials200Response](docs/ListRegistryCredentials200Response.md)
 - [MarketHistoryPoint](docs/MarketHistoryPoint.md)
 - [MarketHistoryResponse](docs/MarketHistoryResponse.md)
@@ -290,6 +306,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [RegistryCredential](docs/RegistryCredential.md)
 - [SSHKey](docs/SSHKey.md)
 - [SSHKeyPage](docs/SSHKeyPage.md)
+- [SavedCard](docs/SavedCard.md)
 - [Secret](docs/Secret.md)
 - [SecretCreate](docs/SecretCreate.md)
 - [SecretImportItem](docs/SecretImportItem.md)
@@ -339,7 +356,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0`
-- Package version: `0.5.8`
+- Package version: `0.5.9`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

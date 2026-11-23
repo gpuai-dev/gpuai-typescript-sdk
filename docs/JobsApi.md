@@ -6,8 +6,10 @@ All URIs are relative to *https://api.gpu.ai/v1*
 |------------- | ------------- | -------------|
 | [**cancelJob**](JobsApi.md#canceljob) | **POST** /jobs/{id}/cancel | Cancel a job |
 | [**createJob**](JobsApi.md#createjob) | **POST** /jobs | Submit a job |
+| [**createJobInput**](JobsApi.md#createjobinput) | **POST** /jobs/inputs | Upload a file for a job to read |
 | [**getJob**](JobsApi.md#getjob) | **GET** /jobs/{id} | Get a job |
 | [**getJobLogs**](JobsApi.md#getjoblogs) | **GET** /jobs/{id}/logs | Read a job\&#39;s output |
+| [**getJobOutputs**](JobsApi.md#getjoboutputs) | **GET** /jobs/{id}/outputs | Download what a job wrote to /outputs |
 | [**getJobTelemetry**](JobsApi.md#getjobtelemetry) | **GET** /jobs/{id}/telemetry | Read a job\&#39;s GPU memory telemetry |
 | [**getJobTrial**](JobsApi.md#getjobtrial) | **GET** /jobs/trial | Whether this organization\&#39;s first jobs are free |
 | [**listJobGpuTypes**](JobsApi.md#listjobgputypes) | **GET** /jobs/gpu-types | List the GPU types a job can run on |
@@ -170,6 +172,81 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## createJobInput
+
+> JobInput createJobInput(jobInputCreate)
+
+Upload a file for a job to read
+
+Returns a URL to PUT one file to, in a single request of exactly &#x60;bytes&#x60; bytes, within an hour. Name the returned &#x60;id&#x60; in the &#x60;input_file&#x60; of POST /jobs. The job reads the file from &#x60;GPUAI_INPUT_URL&#x60;. A file no job has read is deleted after 7 days. Requires the &#x60;instances:write&#x60; scope. 
+
+### Example
+
+```ts
+import {
+  Configuration,
+  JobsApi,
+} from '@gpuai/sdk';
+import type { CreateJobInputRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new JobsApi(config);
+
+  const body = {
+    // JobInputCreate
+    jobInputCreate: ...,
+  } satisfies CreateJobInputRequest;
+
+  try {
+    const data = await api.createJobInput(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobInputCreate** | [JobInputCreate](JobInputCreate.md) |  | |
+
+### Return type
+
+[**JobInput**](JobInput.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  -  |
+| **404** | Job files are not enabled on this deployment. |  -  |
+| **422** | The file name is empty or the size is above &#x60;max_bytes&#x60;. |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getJob
 
 > Job getJob(id)
@@ -318,6 +395,80 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | The job does not exist or is not owned by the caller\&#39;s organization. |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getJobOutputs
+
+> JobOutputs getJobOutputs(id)
+
+Download what a job wrote to /outputs
+
+Everything a job writes to its outputs directory (&#x60;/outputs&#x60;, also in &#x60;GPUAI_OUTPUTS_DIR&#x60;) is zipped and stored when the job ends, up to &#x60;max_bytes&#x60;. &#x60;status&#x60; is &#x60;available&#x60; (download the zip from &#x60;url&#x60; until &#x60;url_expires_at&#x60;, then ask again for a fresh URL), &#x60;pending&#x60; (the job has not ended), &#x60;none&#x60; (it wrote no files) or &#x60;expired&#x60; (stored files are kept for 7 days). A retried job keeps the outputs of its last attempt. Requires the &#x60;instances:read&#x60; scope. 
+
+### Example
+
+```ts
+import {
+  Configuration,
+  JobsApi,
+} from '@gpuai/sdk';
+import type { GetJobOutputsRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new JobsApi(config);
+
+  const body = {
+    // string | The job id.
+    id: id_example,
+  } satisfies GetJobOutputsRequest;
+
+  try {
+    const data = await api.getJobOutputs(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | The job id. | [Defaults to `undefined`] |
+
+### Return type
+
+[**JobOutputs**](JobOutputs.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **404** | The job does not exist, is not owned by the caller\&#39;s organization, or job files are off. |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 

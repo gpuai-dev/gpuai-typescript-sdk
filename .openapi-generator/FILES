@@ -9,6 +9,9 @@ docs/AutolaunchRulePage.md
 docs/Balance.md
 docs/BillingApi.md
 docs/BillingDetails.md
+docs/CardDeposit.md
+docs/CardDepositStatus.md
+docs/CardDepositStatusMatch.md
 docs/ChatChoice.md
 docs/ChatCompletionRequest.md
 docs/ChatCompletionRequestToolChoice.md
@@ -27,6 +30,8 @@ docs/CommunityMachine.md
 docs/CommunityMachineDelistResult.md
 docs/CommunityMachineRegistration.md
 docs/CommunitySupplier.md
+docs/CreateCardCheckoutRequest.md
+docs/CreateCardDepositRequest.md
 docs/CreateCryptoDepositRequest.md
 docs/CreateFineTuningJobRequest.md
 docs/CreateFineTuningJobRequestGpuai.md
@@ -104,8 +109,12 @@ docs/JobCreate.md
 docs/JobCreateRepo.md
 docs/JobGpuTypes.md
 docs/JobGpuTypesDataInner.md
+docs/JobInput.md
+docs/JobInputCreate.md
 docs/JobLogChunk.md
 docs/JobLogs.md
+docs/JobOutputFile.md
+docs/JobOutputs.md
 docs/JobPage.md
 docs/JobSharingHint.md
 docs/JobTelemetry.md
@@ -114,6 +123,7 @@ docs/JobTrial.md
 docs/JobsApi.md
 docs/ListCommunityMachines200Response.md
 docs/ListDeposits200Response.md
+docs/ListPaymentMethods200Response.md
 docs/ListRegistryCredentials200Response.md
 docs/MarketApi.md
 docs/MarketHistoryPoint.md
@@ -141,6 +151,7 @@ docs/RegistryCredential.md
 docs/RegistryCredentialsApi.md
 docs/SSHKey.md
 docs/SSHKeyPage.md
+docs/SavedCard.md
 docs/Secret.md
 docs/SecretCreate.md
 docs/SecretImportItem.md
@@ -209,6 +220,9 @@ src/models/AutolaunchRuleDisarm.ts
 src/models/AutolaunchRulePage.ts
 src/models/Balance.ts
 src/models/BillingDetails.ts
+src/models/CardDeposit.ts
+src/models/CardDepositStatus.ts
+src/models/CardDepositStatusMatch.ts
 src/models/ChatChoice.ts
 src/models/ChatCompletionRequest.ts
 src/models/ChatCompletionRequestToolChoice.ts
@@ -226,6 +240,8 @@ src/models/CommunityMachine.ts
 src/models/CommunityMachineDelistResult.ts
 src/models/CommunityMachineRegistration.ts
 src/models/CommunitySupplier.ts
+src/models/CreateCardCheckoutRequest.ts
+src/models/CreateCardDepositRequest.ts
 src/models/CreateCryptoDepositRequest.ts
 src/models/CreateFineTuningJobRequest.ts
 src/models/CreateFineTuningJobRequestGpuai.ts
@@ -296,8 +312,12 @@ src/models/JobCreate.ts
 src/models/JobCreateRepo.ts
 src/models/JobGpuTypes.ts
 src/models/JobGpuTypesDataInner.ts
+src/models/JobInput.ts
+src/models/JobInputCreate.ts
 src/models/JobLogChunk.ts
 src/models/JobLogs.ts
+src/models/JobOutputFile.ts
+src/models/JobOutputs.ts
 src/models/JobPage.ts
 src/models/JobSharingHint.ts
 src/models/JobTelemetry.ts
@@ -305,6 +325,7 @@ src/models/JobTelemetryPoint.ts
 src/models/JobTrial.ts
 src/models/ListCommunityMachines200Response.ts
 src/models/ListDeposits200Response.ts
+src/models/ListPaymentMethods200Response.ts
 src/models/ListRegistryCredentials200Response.ts
 src/models/MarketHistoryPoint.ts
 src/models/MarketHistoryResponse.ts
@@ -327,6 +348,7 @@ src/models/RegisterCommunityMachineRequest.ts
 src/models/RegistryCredential.ts
 src/models/SSHKey.ts
 src/models/SSHKeyPage.ts
+src/models/SavedCard.ts
 src/models/Secret.ts
 src/models/SecretCreate.ts
 src/models/SecretImportItem.ts

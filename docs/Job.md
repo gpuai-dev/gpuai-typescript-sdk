@@ -27,6 +27,7 @@ Name | Type
 `maxRetries` | number
 `maxPricePerHour` | number
 `trialFunded` | boolean
+`waitForCapacity` | boolean
 `status` | string
 `statusReason` | string
 `cancelRequested` | boolean
@@ -82,6 +83,7 @@ const example = {
   "maxRetries": null,
   "maxPricePerHour": null,
   "trialFunded": null,
+  "waitForCapacity": null,
   "status": null,
   "statusReason": null,
   "cancelRequested": null,

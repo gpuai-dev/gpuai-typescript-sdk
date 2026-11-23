@@ -29,10 +29,25 @@ import {
     JobGpuTypesToJSON,
 } from '../models/JobGpuTypes';
 import {
+    type JobInput,
+    JobInputFromJSON,
+    JobInputToJSON,
+} from '../models/JobInput';
+import {
+    type JobInputCreate,
+    JobInputCreateFromJSON,
+    JobInputCreateToJSON,
+} from '../models/JobInputCreate';
+import {
     type JobLogs,
     JobLogsFromJSON,
     JobLogsToJSON,
 } from '../models/JobLogs';
+import {
+    type JobOutputs,
+    JobOutputsFromJSON,
+    JobOutputsToJSON,
+} from '../models/JobOutputs';
 import {
     type JobPage,
     JobPageFromJSON,
@@ -64,6 +79,10 @@ export interface CreateJobRequest {
     idempotencyKey?: string;
 }
 
+export interface CreateJobInputRequest {
+    jobInputCreate: JobInputCreate;
+}
+
 export interface GetJobRequest {
     id: string;
 }
@@ -72,6 +91,10 @@ export interface GetJobLogsRequest {
     id: string;
     after?: number;
     limit?: number;
+}
+
+export interface GetJobOutputsRequest {
+    id: string;
 }
 
 export interface GetJobTelemetryRequest {
@@ -210,6 +233,63 @@ export class JobsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createJobInput without sending the request
+     */
+    async createJobInputRequestOpts(requestParameters: CreateJobInputRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['jobInputCreate'] == null) {
+            throw new runtime.RequiredError(
+                'jobInputCreate',
+                'Required parameter "jobInputCreate" was null or undefined when calling createJobInput().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/jobs/inputs`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: JobInputCreateToJSON(requestParameters['jobInputCreate']),
+        };
+    }
+
+    /**
+     * Returns a URL to PUT one file to, in a single request of exactly `bytes` bytes, within an hour. Name the returned `id` in the `input_file` of POST /jobs. The job reads the file from `GPUAI_INPUT_URL`. A file no job has read is deleted after 7 days. Requires the `instances:write` scope. 
+     * Upload a file for a job to read
+     */
+    async createJobInputRaw(requestParameters: CreateJobInputRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JobInput>> {
+        const requestOptions = await this.createJobInputRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => JobInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns a URL to PUT one file to, in a single request of exactly `bytes` bytes, within an hour. Name the returned `id` in the `input_file` of POST /jobs. The job reads the file from `GPUAI_INPUT_URL`. A file no job has read is deleted after 7 days. Requires the `instances:write` scope. 
+     * Upload a file for a job to read
+     */
+    async createJobInput(requestParameters: CreateJobInputRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobInput> {
+        const response = await this.createJobInputRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getJob without sending the request
      */
     async getJobRequestOpts(requestParameters: GetJobRequest): Promise<runtime.RequestOpts> {
@@ -324,6 +404,61 @@ export class JobsApi extends runtime.BaseAPI {
      */
     async getJobLogs(requestParameters: GetJobLogsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobLogs> {
         const response = await this.getJobLogsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getJobOutputs without sending the request
+     */
+    async getJobOutputsRequestOpts(requestParameters: GetJobOutputsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getJobOutputs().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/jobs/{id}/outputs`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Everything a job writes to its outputs directory (`/outputs`, also in `GPUAI_OUTPUTS_DIR`) is zipped and stored when the job ends, up to `max_bytes`. `status` is `available` (download the zip from `url` until `url_expires_at`, then ask again for a fresh URL), `pending` (the job has not ended), `none` (it wrote no files) or `expired` (stored files are kept for 7 days). A retried job keeps the outputs of its last attempt. Requires the `instances:read` scope. 
+     * Download what a job wrote to /outputs
+     */
+    async getJobOutputsRaw(requestParameters: GetJobOutputsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JobOutputs>> {
+        const requestOptions = await this.getJobOutputsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => JobOutputsFromJSON(jsonValue));
+    }
+
+    /**
+     * Everything a job writes to its outputs directory (`/outputs`, also in `GPUAI_OUTPUTS_DIR`) is zipped and stored when the job ends, up to `max_bytes`. `status` is `available` (download the zip from `url` until `url_expires_at`, then ask again for a fresh URL), `pending` (the job has not ended), `none` (it wrote no files) or `expired` (stored files are kept for 7 days). A retried job keeps the outputs of its last attempt. Requires the `instances:read` scope. 
+     * Download what a job wrote to /outputs
+     */
+    async getJobOutputs(requestParameters: GetJobOutputsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobOutputs> {
+        const response = await this.getJobOutputsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

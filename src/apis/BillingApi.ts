@@ -24,6 +24,26 @@ import {
     BillingDetailsToJSON,
 } from '../models/BillingDetails';
 import {
+    type CardDeposit,
+    CardDepositFromJSON,
+    CardDepositToJSON,
+} from '../models/CardDeposit';
+import {
+    type CardDepositStatus,
+    CardDepositStatusFromJSON,
+    CardDepositStatusToJSON,
+} from '../models/CardDepositStatus';
+import {
+    type CreateCardCheckoutRequest,
+    CreateCardCheckoutRequestFromJSON,
+    CreateCardCheckoutRequestToJSON,
+} from '../models/CreateCardCheckoutRequest';
+import {
+    type CreateCardDepositRequest,
+    CreateCardDepositRequestFromJSON,
+    CreateCardDepositRequestToJSON,
+} from '../models/CreateCardDepositRequest';
+import {
     type CreateCryptoDepositRequest,
     CreateCryptoDepositRequestFromJSON,
     CreateCryptoDepositRequestToJSON,
@@ -43,6 +63,11 @@ import {
     ListDeposits200ResponseFromJSON,
     ListDeposits200ResponseToJSON,
 } from '../models/ListDeposits200Response';
+import {
+    type ListPaymentMethods200Response,
+    ListPaymentMethods200ResponseFromJSON,
+    ListPaymentMethods200ResponseToJSON,
+} from '../models/ListPaymentMethods200Response';
 import {
     type Problem,
     ProblemFromJSON,
@@ -64,11 +89,24 @@ import {
     UpdateSpendingLimitRequestToJSON,
 } from '../models/UpdateSpendingLimitRequest';
 
+export interface CreateCardCheckoutOperationRequest {
+    createCardCheckoutRequest: CreateCardCheckoutRequest;
+}
+
+export interface CreateCardDepositOperationRequest {
+    createCardDepositRequest: CreateCardDepositRequest;
+    idempotencyKey?: string;
+}
+
 export interface CreateCryptoDepositOperationRequest {
     createCryptoDepositRequest: CreateCryptoDepositRequest;
 }
 
 export interface DownloadInvoicePdfRequest {
+    id: string;
+}
+
+export interface GetCardDepositRequest {
     id: string;
 }
 
@@ -94,6 +132,124 @@ export interface UpdateSpendingLimitOperationRequest {
  * 
  */
 export class BillingApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for createCardCheckout without sending the request
+     */
+    async createCardCheckoutRequestOpts(requestParameters: CreateCardCheckoutOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['createCardCheckoutRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createCardCheckoutRequest',
+                'Required parameter "createCardCheckoutRequest" was null or undefined when calling createCardCheckout().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/billing/deposits/card/checkout`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateCardCheckoutRequestToJSON(requestParameters['createCardCheckoutRequest']),
+        };
+    }
+
+    /**
+     * Creates the same Stripe Checkout session as the dashboard\'s \"Add credits\" and returns its URL as `checkout_url`. Nothing is charged until the customer pays on that page; paying saves the card for later `POST /billing/deposits/card` top-ups. Requires the `billing:write` scope AND an organization admin. `deposit_id` is the Checkout Session id; poll `GET /billing/deposits/card/{id}`. 
+     * Top up the balance with Stripe Checkout
+     */
+    async createCardCheckoutRaw(requestParameters: CreateCardCheckoutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CardDeposit>> {
+        const requestOptions = await this.createCardCheckoutRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CardDepositFromJSON(jsonValue));
+    }
+
+    /**
+     * Creates the same Stripe Checkout session as the dashboard\'s \"Add credits\" and returns its URL as `checkout_url`. Nothing is charged until the customer pays on that page; paying saves the card for later `POST /billing/deposits/card` top-ups. Requires the `billing:write` scope AND an organization admin. `deposit_id` is the Checkout Session id; poll `GET /billing/deposits/card/{id}`. 
+     * Top up the balance with Stripe Checkout
+     */
+    async createCardCheckout(requestParameters: CreateCardCheckoutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CardDeposit> {
+        const response = await this.createCardCheckoutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createCardDeposit without sending the request
+     */
+    async createCardDepositRequestOpts(requestParameters: CreateCardDepositOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['createCardDepositRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createCardDepositRequest',
+                'Required parameter "createCardDepositRequest" was null or undefined when calling createCardDeposit().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/billing/deposits/card`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateCardDepositRequestToJSON(requestParameters['createCardDepositRequest']),
+        };
+    }
+
+    /**
+     * Charges one of the organization\'s saved cards off-session and returns the Stripe PaymentIntent id as `deposit_id`. The balance is credited a few seconds later by GPU.ai\'s Stripe webhook, exactly like a deposit made on the website, including any deposit-match promotion and its card hold; poll `GET /billing/deposits/card/{id}` to see it land.  Requires the `payments:write` scope, carried by `full_access` keys (what `gpu login` issues to an organization admin) and by an explicit `{\"payments\": \"write\"}` grant, never by `standard` or `read_only`. The key owner must also be an organization admin.  Limits (server configuration, defaults shown): at most $10,000 per charge and $25,000 of saved-card charges per organization in any rolling 24 hours (declined or canceled charges do not count, and a charge left waiting for 3-D Secure stops counting after an hour). Saved-card charging can be switched off by an operator; it then answers `503 card-topup-disabled` and `POST /billing/deposits/card/checkout` still works.  An `Idempotency-Key` header is REQUIRED. Retrying with the same key replays the first attempt (here and at Stripe) instead of charging again; use a new key for each deliberate top-up. When the card issuer requires 3-D Secure, the response has `status: requires_action` and an `action_url` to open in a browser. 
+     * Top up the balance by charging a saved card
+     */
+    async createCardDepositRaw(requestParameters: CreateCardDepositOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CardDeposit>> {
+        const requestOptions = await this.createCardDepositRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CardDepositFromJSON(jsonValue));
+    }
+
+    /**
+     * Charges one of the organization\'s saved cards off-session and returns the Stripe PaymentIntent id as `deposit_id`. The balance is credited a few seconds later by GPU.ai\'s Stripe webhook, exactly like a deposit made on the website, including any deposit-match promotion and its card hold; poll `GET /billing/deposits/card/{id}` to see it land.  Requires the `payments:write` scope, carried by `full_access` keys (what `gpu login` issues to an organization admin) and by an explicit `{\"payments\": \"write\"}` grant, never by `standard` or `read_only`. The key owner must also be an organization admin.  Limits (server configuration, defaults shown): at most $10,000 per charge and $25,000 of saved-card charges per organization in any rolling 24 hours (declined or canceled charges do not count, and a charge left waiting for 3-D Secure stops counting after an hour). Saved-card charging can be switched off by an operator; it then answers `503 card-topup-disabled` and `POST /billing/deposits/card/checkout` still works.  An `Idempotency-Key` header is REQUIRED. Retrying with the same key replays the first attempt (here and at Stripe) instead of charging again; use a new key for each deliberate top-up. When the card issuer requires 3-D Secure, the response has `status: requires_action` and an `action_url` to open in a browser. 
+     * Top up the balance by charging a saved card
+     */
+    async createCardDeposit(requestParameters: CreateCardDepositOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CardDeposit> {
+        const response = await this.createCardDepositRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for createCryptoDeposit without sending the request
@@ -302,6 +458,61 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getCardDeposit without sending the request
+     */
+    async getCardDepositRequestOpts(requestParameters: GetCardDepositRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getCardDeposit().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/billing/deposits/card/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Reports whether a card top-up has been credited to the balance, and what any deposit-match promotion decided for it. Requires the `billing:read` scope. Reads GPU.ai\'s ledger, never Stripe: an id that belongs to another organization reads as `pending`. 
+     * Get a card deposit\'s status
+     */
+    async getCardDepositRaw(requestParameters: GetCardDepositRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CardDepositStatus>> {
+        const requestOptions = await this.getCardDepositRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CardDepositStatusFromJSON(jsonValue));
+    }
+
+    /**
+     * Reports whether a card top-up has been credited to the balance, and what any deposit-match promotion decided for it. Requires the `billing:read` scope. Reads GPU.ai\'s ledger, never Stripe: an id that belongs to another organization reads as `pending`. 
+     * Get a card deposit\'s status
+     */
+    async getCardDeposit(requestParameters: GetCardDepositRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CardDepositStatus> {
+        const response = await this.getCardDepositRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getDeposit without sending the request
      */
     async getDepositRequestOpts(requestParameters: GetDepositRequest): Promise<runtime.RequestOpts> {
@@ -502,6 +713,53 @@ export class BillingApi extends runtime.BaseAPI {
      */
     async listInvoices(requestParameters: ListInvoicesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvoiceList> {
         const response = await this.listInvoicesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listPaymentMethods without sending the request
+     */
+    async listPaymentMethodsRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/billing/payment-methods`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns the organization\'s saved cards as brand, last 4 digits and expiry. Card numbers are never returned. Requires the `payments:read` scope AND an organization admin (members get 403). An organization with no saved card returns an empty list. `saved_card_charge_allowed` says whether the calling key may charge these cards (`payments:write`). 
+     * List saved cards
+     */
+    async listPaymentMethodsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListPaymentMethods200Response>> {
+        const requestOptions = await this.listPaymentMethodsRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListPaymentMethods200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns the organization\'s saved cards as brand, last 4 digits and expiry. Card numbers are never returned. Requires the `payments:read` scope AND an organization admin (members get 403). An organization with no saved card returns an empty list. `saved_card_charge_allowed` says whether the calling key may charge these cards (`payments:write`). 
+     * List saved cards
+     */
+    async listPaymentMethods(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListPaymentMethods200Response> {
+        const response = await this.listPaymentMethodsRaw(initOverrides);
         return await response.value();
     }
 
