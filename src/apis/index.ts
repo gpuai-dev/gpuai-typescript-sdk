@@ -2,6 +2,7 @@
 /* eslint-disable */
 export * from './AutolaunchApi';
 export * from './BillingApi';
+export * from './ClustersApi';
 export * from './CommunityApi';
 export * from './EndpointsApi';
 export * from './EnvironmentsApi';
@@ -22,3 +23,4 @@ export * from './TemplatesApi';
 export * from './UsageApi';
 export * from './WatchApi';
 export * from './WebhooksApi';
+export * from './WorkspacesApi';

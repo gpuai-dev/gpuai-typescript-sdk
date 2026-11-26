@@ -107,6 +107,11 @@ export interface ListJobsRequest {
     limit?: number;
 }
 
+export interface RerunJobRequest {
+    id: string;
+    idempotencyKey?: string;
+}
+
 /**
  * 
  */
@@ -667,6 +672,65 @@ export class JobsApi extends runtime.BaseAPI {
      */
     async listJobs(requestParameters: ListJobsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobPage> {
         const response = await this.listJobsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rerunJob without sending the request
+     */
+    async rerunJobRequestOpts(requestParameters: RerunJobRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling rerunJob().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/jobs/{id}/rerun`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Submits one of your jobs again as a new job, with the same name, image, command or script, repository, environment, secrets, GPU and settings. It is an ordinary submission: the balance check, the capacity check and the free trial apply as they do to POST /jobs, with the same errors. A job that read an uploaded input file cannot be run again as it is (a file is used by one job only); that returns 422 `validation_failed`. To change anything first, submit with POST /jobs and `env_from_job`. Requires the `instances:write` scope. 
+     * Run a job again
+     */
+    async rerunJobRaw(requestParameters: RerunJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Job>> {
+        const requestOptions = await this.rerunJobRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => JobFromJSON(jsonValue));
+    }
+
+    /**
+     * Submits one of your jobs again as a new job, with the same name, image, command or script, repository, environment, secrets, GPU and settings. It is an ordinary submission: the balance check, the capacity check and the free trial apply as they do to POST /jobs, with the same errors. A job that read an uploaded input file cannot be run again as it is (a file is used by one job only); that returns 422 `validation_failed`. To change anything first, submit with POST /jobs and `env_from_job`. Requires the `instances:write` scope. 
+     * Run a job again
+     */
+    async rerunJob(requestParameters: RerunJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Job> {
+        const response = await this.rerunJobRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

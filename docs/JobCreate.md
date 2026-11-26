@@ -27,6 +27,7 @@ Name | Type
 `waitForCapacity` | boolean
 `secrets` | Array&lt;string&gt;
 `inputFile` | string
+`envFromJob` | string
 
 ## Example
 
@@ -56,6 +57,7 @@ const example = {
   "waitForCapacity": null,
   "secrets": null,
   "inputFile": null,
+  "envFromJob": null,
 } satisfies JobCreate
 
 console.log(example)

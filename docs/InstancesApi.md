@@ -77,12 +77,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`, `application/problem+json`
+- **Accept**: `application/problem+json`, `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **403** | &#x60;region_not_supported&#x60; — GPU.ai can\&#39;t provide this service in the caller\&#39;s country or region. Returned only for new spending (launches, deposits, key minting); reading, stopping and deleting resources are never refused, and support stays reachable.  |  -  |
 | **202** | Accepted; long-running operation |  * Operation-Id - Use GET /operations/{id} to poll <br>  * GPUAI-Hint - Advisory only, and absent on most launches. Sent to point at Jobs (POST /jobs), which start a machine for the work and shut it down a few minutes after it ends, when the request is a one-off batch run (a custom image with a command and auto_terminate_hours) or the organization launched many instances in the last 24 hours that each ran for less than 15 minutes. The same text is in the response body\&#39;s hint field. It never changes the launch. <br>  * GPUAI-Balance-Warning -  <br>  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
@@ -161,6 +162,7 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **202** | Accepted; termination in progress |  * Operation-Id -  <br>  |
 | **403** | Forbidden — members can only terminate instances they created |  -  |
+| **409** | managed_machine. The machine belongs to a cluster or a workspace; delete the cluster or stop the workspace instead. |  -  |
 | **404** | Already gone — idempotent terminate (D-07) |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
@@ -302,6 +304,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **409** | managed_machine. The machine belongs to a cluster or a workspace and is managed through it; the detail names which one. |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 
@@ -388,7 +391,7 @@ example().catch(console.error);
 
 List instances
 
-Lists the organization\&#39;s instances. By default terminated instances are excluded; pass status&#x3D;terminated for the history or status&#x3D;all for everything.
+Lists the organization\&#39;s instances. By default terminated instances are excluded; pass status&#x3D;terminated for the history or status&#x3D;all for everything. Machines that belong to a cluster or a workspace are never listed here; see GET /clusters and GET /workspaces.
 
 ### Example
 

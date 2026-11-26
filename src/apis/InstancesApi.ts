@@ -409,7 +409,7 @@ export class InstancesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lists the organization\'s instances. By default terminated instances are excluded; pass status=terminated for the history or status=all for everything.
+     * Lists the organization\'s instances. By default terminated instances are excluded; pass status=terminated for the history or status=all for everything. Machines that belong to a cluster or a workspace are never listed here; see GET /clusters and GET /workspaces.
      * List instances
      */
     async listInstancesRaw(requestParameters: ListInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstancePage>> {
@@ -420,7 +420,7 @@ export class InstancesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lists the organization\'s instances. By default terminated instances are excluded; pass status=terminated for the history or status=all for everything.
+     * Lists the organization\'s instances. By default terminated instances are excluded; pass status=terminated for the history or status=all for everything. Machines that belong to a cluster or a workspace are never listed here; see GET /clusters and GET /workspaces.
      * List instances
      */
     async listInstances(requestParameters: ListInstancesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstancePage> {

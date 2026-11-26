@@ -14,6 +14,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**getJobTrial**](JobsApi.md#getjobtrial) | **GET** /jobs/trial | Whether this organization\&#39;s first jobs are free |
 | [**listJobGpuTypes**](JobsApi.md#listjobgputypes) | **GET** /jobs/gpu-types | List the GPU types a job can run on |
 | [**listJobs**](JobsApi.md#listjobs) | **GET** /jobs | List jobs |
+| [**rerunJob**](JobsApi.md#rerunjob) | **POST** /jobs/{id}/rerun | Run a job again |
 
 
 
@@ -157,12 +158,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`, `application/problem+json`
+- **Accept**: `application/problem+json`, `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **403** | &#x60;region_not_supported&#x60; — GPU.ai can\&#39;t provide this service in the caller\&#39;s country or region. Returned only for new spending (launches, deposits, key minting); reading, stopping and deleting resources are never refused, and support stays reachable.  |  -  |
 | **201** | Created |  * GPUAI-Hint - Advisory only. Sent while the organization\&#39;s first jobs are free (GET /jobs/trial), e.g. \&quot;Your first jobs are free, up to $10. We credit back what they cost as they run.\&quot; For a job that runs on the trial with no balance it says the job stops when the trial credit is used. <br>  |
 | **402** | The organization has no balance and the job cannot run on the free trial (the trial is off, used, or at its limit for today, or the person already used it). The detail says which. Add credits, then submit again.  |  -  |
 | **422** | Validation failed. The detail names the field: a missing image or command, an unknown field, an unknown &#x60;gpu_type&#x60;, neither &#x60;gpu_type&#x60; nor &#x60;min_vram_gb&#x60;, a memory hint larger than the GPU, an environment variable name starting with &#x60;GPUAI_&#x60;, or a value out of range.  |  -  |
@@ -753,6 +755,86 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **422** | Validation failed, such as an unknown status or an invalid cursor. |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## rerunJob
+
+> Job rerunJob(id, idempotencyKey)
+
+Run a job again
+
+Submits one of your jobs again as a new job, with the same name, image, command or script, repository, environment, secrets, GPU and settings. It is an ordinary submission: the balance check, the capacity check and the free trial apply as they do to POST /jobs, with the same errors. A job that read an uploaded input file cannot be run again as it is (a file is used by one job only); that returns 422 &#x60;validation_failed&#x60;. To change anything first, submit with POST /jobs and &#x60;env_from_job&#x60;. Requires the &#x60;instances:write&#x60; scope. 
+
+### Example
+
+```ts
+import {
+  Configuration,
+  JobsApi,
+} from '@gpuai/sdk';
+import type { RerunJobRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new JobsApi(config);
+
+  const body = {
+    // string | The id of the job to run again.
+    id: id_example,
+    // string (optional)
+    idempotencyKey: idempotencyKey_example,
+  } satisfies RerunJobRequest;
+
+  try {
+    const data = await api.rerunJob(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | The id of the job to run again. | [Defaults to `undefined`] |
+| **idempotencyKey** | `string` |  | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | &#x60;region_not_supported&#x60; — GPU.ai can\&#39;t provide this service in the caller\&#39;s country or region. Returned only for new spending (launches, deposits, key minting); reading, stopping and deleting resources are never refused, and support stays reachable.  |  -  |
+| **201** | The new job, queued. |  -  |
+| **402** | Insufficient balance, or the free trial does not cover the job. |  -  |
+| **404** | The job does not exist or is not owned by the caller\&#39;s organization. |  -  |
+| **422** | The job cannot be submitted again as it is, such as no machine of its GPU type is available now. |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 

@@ -170,6 +170,12 @@ export interface JobCreate {
      * @memberof JobCreate
      */
     inputFile?: string;
+    /**
+     * The id of an earlier job of yours whose environment variables this job starts with. Variables in `env` are applied over them. Use it to resubmit an edited job without sending its values again: the API never returns env values. Returns 422 `validation_failed` when no such job of your organization exists.
+     * @type {string}
+     * @memberof JobCreate
+     */
+    envFromJob?: string;
 }
 
 
@@ -221,6 +227,7 @@ export function JobCreateFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'waitForCapacity': json['wait_for_capacity'] == null ? undefined : json['wait_for_capacity'],
         'secrets': json['secrets'] == null ? undefined : json['secrets'],
         'inputFile': json['input_file'] == null ? undefined : json['input_file'],
+        'envFromJob': json['env_from_job'] == null ? undefined : json['env_from_job'],
     };
 }
 
@@ -256,6 +263,7 @@ export function JobCreateToJSONTyped(value?: JobCreate | null, ignoreDiscriminat
         'wait_for_capacity': value['waitForCapacity'],
         'secrets': value['secrets'],
         'input_file': value['inputFile'],
+        'env_from_job': value['envFromJob'],
     };
 }
 

@@ -1,4 +1,4 @@
-# @gpuai/sdk@0.5.9
+# @gpuai/sdk@0.5.10
 
 A TypeScript SDK client for the api.gpu.ai API.
 
@@ -75,6 +75,20 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *BillingApi* | [**listPaymentMethods**](docs/BillingApi.md#listpaymentmethods) | **GET** /billing/payment-methods | List saved cards
 *BillingApi* | [**updateBillingDetails**](docs/BillingApi.md#updatebillingdetailsoperation) | **PATCH** /billing/details | Update billing details
 *BillingApi* | [**updateSpendingLimit**](docs/BillingApi.md#updatespendinglimitoperation) | **PUT** /billing/spending-limit | Set the org spending limit
+*ClustersApi* | [**createCluster**](docs/ClustersApi.md#createcluster) | **POST** /clusters | Create a cluster
+*ClustersApi* | [**deleteCluster**](docs/ClustersApi.md#deletecluster) | **DELETE** /clusters/{id} | Delete a cluster
+*ClustersApi* | [**deleteClusterQueue**](docs/ClustersApi.md#deleteclusterqueue) | **DELETE** /clusters/{id}/queues/{name} | Delete a scheduler queue
+*ClustersApi* | [**getCluster**](docs/ClustersApi.md#getcluster) | **GET** /clusters/{id} | Get a cluster
+*ClustersApi* | [**getClusterKubeconfig**](docs/ClustersApi.md#getclusterkubeconfig) | **GET** /clusters/{id}/kubeconfig | Get a kubeconfig for a cluster
+*ClustersApi* | [**kubernetesProxyGet**](docs/ClustersApi.md#kubernetesproxyget) | **GET** /clusters/{id}/kubernetes/{path} | Kubernetes API (GET)
+*ClustersApi* | [**kubernetesProxyPost**](docs/ClustersApi.md#kubernetesproxypost) | **POST** /clusters/{id}/kubernetes/{path} | Kubernetes API (POST)
+*ClustersApi* | [**listClusterGPUTypes**](docs/ClustersApi.md#listclustergputypes) | **GET** /clusters/gpu-types | List the machines clusters can start now
+*ClustersApi* | [**listClusterQueues**](docs/ClustersApi.md#listclusterqueues) | **GET** /clusters/{id}/queues | List a cluster\&#39;s scheduler queues
+*ClustersApi* | [**listClusters**](docs/ClustersApi.md#listclusters) | **GET** /clusters | List clusters
+*ClustersApi* | [**rayProxyGet**](docs/ClustersApi.md#rayproxyget) | **GET** /clusters/{id}/ray/{path} | Ray dashboard and job API (GET)
+*ClustersApi* | [**rayProxyPost**](docs/ClustersApi.md#rayproxypost) | **POST** /clusters/{id}/ray/{path} | Ray dashboard and job API (POST)
+*ClustersApi* | [**resizeCluster**](docs/ClustersApi.md#resizecluster) | **PATCH** /clusters/{id} | Resize a cluster
+*ClustersApi* | [**setClusterQueue**](docs/ClustersApi.md#setclusterqueue) | **PUT** /clusters/{id}/queues/{name} | Create or update a scheduler queue
 *CommunityApi* | [**delistCommunityMachine**](docs/CommunityApi.md#delistcommunitymachine) | **POST** /community/machines/{id}/delist | Delist a Community Cloud machine
 *CommunityApi* | [**enableCommunitySupplier**](docs/CommunityApi.md#enablecommunitysupplier) | **POST** /community/suppliers | Enable the Community Cloud supplier role
 *CommunityApi* | [**getCommunitySupplierMe**](docs/CommunityApi.md#getcommunitysupplierme) | **GET** /community/suppliers/me | Get the caller\&#39;s Community Cloud supplier
@@ -137,6 +151,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *JobsApi* | [**getJobTrial**](docs/JobsApi.md#getjobtrial) | **GET** /jobs/trial | Whether this organization\&#39;s first jobs are free
 *JobsApi* | [**listJobGpuTypes**](docs/JobsApi.md#listjobgputypes) | **GET** /jobs/gpu-types | List the GPU types a job can run on
 *JobsApi* | [**listJobs**](docs/JobsApi.md#listjobs) | **GET** /jobs | List jobs
+*JobsApi* | [**rerunJob**](docs/JobsApi.md#rerunjob) | **POST** /jobs/{id}/rerun | Run a job again
 *MarketApi* | [**getMarketHistory**](docs/MarketApi.md#getmarkethistory) | **GET** /market-history | Get a GPU\&#39;s price and availability over time
 *MetaApi* | [**getHealth**](docs/MetaApi.md#gethealth) | **GET** /health | Liveness probe
 *MetaApi* | [**getOpenApiSpec**](docs/MetaApi.md#getopenapispec) | **GET** /openapi.json | OpenAPI 3.1 specification
@@ -168,6 +183,16 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *WebhooksApi* | [**deleteWebhookEndpoint**](docs/WebhooksApi.md#deletewebhookendpoint) | **DELETE** /webhook-endpoints/{id} | Delete a webhook endpoint
 *WebhooksApi* | [**getWebhookEndpoint**](docs/WebhooksApi.md#getwebhookendpoint) | **GET** /webhook-endpoints/{id} | Get a webhook endpoint
 *WebhooksApi* | [**listWebhookEndpoints**](docs/WebhooksApi.md#listwebhookendpoints) | **GET** /webhook-endpoints | List webhook endpoints
+*WorkspacesApi* | [**createWorkspace**](docs/WorkspacesApi.md#createworkspace) | **POST** /workspaces | Create a workspace
+*WorkspacesApi* | [**deleteWorkspace**](docs/WorkspacesApi.md#deleteworkspace) | **DELETE** /workspaces/{id} | Delete a workspace
+*WorkspacesApi* | [**getWorkspace**](docs/WorkspacesApi.md#getworkspace) | **GET** /workspaces/{id} | Get a workspace
+*WorkspacesApi* | [**listWorkspaceGPUTypes**](docs/WorkspacesApi.md#listworkspacegputypes) | **GET** /workspaces/gpu-types | List the GPUs workspaces can start on now
+*WorkspacesApi* | [**listWorkspaceTemplates**](docs/WorkspacesApi.md#listworkspacetemplates) | **GET** /workspace-templates | List workspace templates
+*WorkspacesApi* | [**listWorkspaces**](docs/WorkspacesApi.md#listworkspaces) | **GET** /workspaces | List workspaces
+*WorkspacesApi* | [**openWorkspace**](docs/WorkspacesApi.md#openworkspace) | **POST** /workspaces/{id}/open | Open a workspace or an app link
+*WorkspacesApi* | [**startWorkspace**](docs/WorkspacesApi.md#startworkspace) | **POST** /workspaces/{id}/start | Start a workspace
+*WorkspacesApi* | [**stopWorkspace**](docs/WorkspacesApi.md#stopworkspace) | **POST** /workspaces/{id}/stop | Stop a workspace
+*WorkspacesApi* | [**updateWorkspace**](docs/WorkspacesApi.md#updateworkspace) | **PATCH** /workspaces/{id} | Change a workspace\&#39;s idle period
 
 
 ### Models
@@ -194,6 +219,18 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [ChatToolCall](docs/ChatToolCall.md)
 - [ChatToolCallFunction](docs/ChatToolCallFunction.md)
 - [ChatToolFunction](docs/ChatToolFunction.md)
+- [Cluster](docs/Cluster.md)
+- [ClusterCreate](docs/ClusterCreate.md)
+- [ClusterK8sNode](docs/ClusterK8sNode.md)
+- [ClusterList](docs/ClusterList.md)
+- [ClusterMachine](docs/ClusterMachine.md)
+- [ClusterNodeCounts](docs/ClusterNodeCounts.md)
+- [ClusterQueue](docs/ClusterQueue.md)
+- [ClusterQueueList](docs/ClusterQueueList.md)
+- [ClusterQueueSet](docs/ClusterQueueSet.md)
+- [ClusterReport](docs/ClusterReport.md)
+- [ClusterResize](docs/ClusterResize.md)
+- [ClusterWorkload](docs/ClusterWorkload.md)
 - [CommunityMachine](docs/CommunityMachine.md)
 - [CommunityMachineDelistResult](docs/CommunityMachineDelistResult.md)
 - [CommunityMachineRegistration](docs/CommunityMachineRegistration.md)
@@ -246,6 +283,8 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [FunctionRunLogs](docs/FunctionRunLogs.md)
 - [FunctionUpload](docs/FunctionUpload.md)
 - [FunctionVersion](docs/FunctionVersion.md)
+- [GPUStockList](docs/GPUStockList.md)
+- [GPUStockType](docs/GPUStockType.md)
 - [GPUType](docs/GPUType.md)
 - [GPUTypePage](docs/GPUTypePage.md)
 - [GetHealth200Response](docs/GetHealth200Response.md)
@@ -338,6 +377,17 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [WatchRuleUpdate](docs/WatchRuleUpdate.md)
 - [WebhookEndpoint](docs/WebhookEndpoint.md)
 - [WebhookEndpointPage](docs/WebhookEndpointPage.md)
+- [Workspace](docs/Workspace.md)
+- [WorkspaceCreate](docs/WorkspaceCreate.md)
+- [WorkspaceList](docs/WorkspaceList.md)
+- [WorkspaceMachine](docs/WorkspaceMachine.md)
+- [WorkspaceOpen](docs/WorkspaceOpen.md)
+- [WorkspaceOpenLink](docs/WorkspaceOpenLink.md)
+- [WorkspaceStart](docs/WorkspaceStart.md)
+- [WorkspaceTemplate](docs/WorkspaceTemplate.md)
+- [WorkspaceTemplateApp](docs/WorkspaceTemplateApp.md)
+- [WorkspaceTemplateList](docs/WorkspaceTemplateList.md)
+- [WorkspaceUpdate](docs/WorkspaceUpdate.md)
 
 ### Authorization
 
@@ -356,7 +406,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0`
-- Package version: `0.5.9`
+- Package version: `0.5.10`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 
