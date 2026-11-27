@@ -156,6 +156,7 @@ export * from './SecretImportRequest';
 export * from './SecretImportResult';
 export * from './SecretList';
 export * from './SecretPut';
+export * from './SoftwareTrial';
 export * from './SpendingLimit';
 export * from './StreamOptions';
 export * from './SupplierMachineView';

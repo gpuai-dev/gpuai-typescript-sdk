@@ -58,6 +58,11 @@ import {
     ProblemFromJSON,
     ProblemToJSON,
 } from '../models/Problem';
+import {
+    type SoftwareTrial,
+    SoftwareTrialFromJSON,
+    SoftwareTrialToJSON,
+} from '../models/SoftwareTrial';
 
 export interface CreateClusterRequest {
     clusterCreate: ClusterCreate;
@@ -405,6 +410,53 @@ export class ClustersApi extends runtime.BaseAPI {
      */
     async getClusterKubeconfig(requestParameters: GetClusterKubeconfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
         const response = await this.getClusterKubeconfigRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getClusterTrial without sending the request
+     */
+    async getClusterTrialRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/clusters/trial`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Reports the Clusters free trial for this organization. When the deployment runs one, an organization\'s first Ray clusters are free up to `cap_cents`. What their machines are billed is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Clusters before the trial started. `enabled` is false when there is no trial. Requires the `instances:read` scope.
+     * Whether this organization\'s first Ray clusters are free
+     */
+    async getClusterTrialRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SoftwareTrial>> {
+        const requestOptions = await this.getClusterTrialRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SoftwareTrialFromJSON(jsonValue));
+    }
+
+    /**
+     * Reports the Clusters free trial for this organization. When the deployment runs one, an organization\'s first Ray clusters are free up to `cap_cents`. What their machines are billed is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Clusters before the trial started. `enabled` is false when there is no trial. Requires the `instances:read` scope.
+     * Whether this organization\'s first Ray clusters are free
+     */
+    async getClusterTrial(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SoftwareTrial> {
+        const response = await this.getClusterTrialRaw(initOverrides);
         return await response.value();
     }
 

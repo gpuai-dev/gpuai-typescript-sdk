@@ -38,13 +38,13 @@ export interface ClusterCreate {
      */
     gpusPerNode?: number;
     /**
-     * Machines kept at all times.
+     * Machines kept at all times. One machine is a working cluster; Ray runs on its GPUs.
      * @type {number}
      * @memberof ClusterCreate
      */
     minNodes?: number;
     /**
-     * Most machines under load. Defaults to min_nodes.
+     * Most machines under load. Defaults to min_nodes, or to 2 when min_nodes is omitted.
      * @type {number}
      * @memberof ClusterCreate
      */

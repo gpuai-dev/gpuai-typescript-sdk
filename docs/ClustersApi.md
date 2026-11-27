@@ -9,6 +9,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**deleteClusterQueue**](ClustersApi.md#deleteclusterqueue) | **DELETE** /clusters/{id}/queues/{name} | Delete a scheduler queue |
 | [**getCluster**](ClustersApi.md#getcluster) | **GET** /clusters/{id} | Get a cluster |
 | [**getClusterKubeconfig**](ClustersApi.md#getclusterkubeconfig) | **GET** /clusters/{id}/kubeconfig | Get a kubeconfig for a cluster |
+| [**getClusterTrial**](ClustersApi.md#getclustertrial) | **GET** /clusters/trial | Whether this organization\&#39;s first Ray clusters are free |
 | [**kubernetesProxyGet**](ClustersApi.md#kubernetesproxyget) | **GET** /clusters/{id}/kubernetes/{path} | Kubernetes API (GET) |
 | [**kubernetesProxyPost**](ClustersApi.md#kubernetesproxypost) | **POST** /clusters/{id}/kubernetes/{path} | Kubernetes API (POST) |
 | [**listClusterGPUTypes**](ClustersApi.md#listclustergputypes) | **GET** /clusters/gpu-types | List the machines clusters can start now |
@@ -387,6 +388,71 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | The kubeconfig. |  -  |
 | **404** | Error response (RFC 7807) |  -  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getClusterTrial
+
+> SoftwareTrial getClusterTrial()
+
+Whether this organization\&#39;s first Ray clusters are free
+
+Reports the Clusters free trial for this organization. When the deployment runs one, an organization\&#39;s first Ray clusters are free up to &#x60;cap_cents&#x60;. What their machines are billed is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Clusters before the trial started. &#x60;enabled&#x60; is false when there is no trial. Requires the &#x60;instances:read&#x60; scope.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ClustersApi,
+} from '@gpuai/sdk';
+import type { GetClusterTrialRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ClustersApi(config);
+
+  try {
+    const data = await api.getClusterTrial();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SoftwareTrial**](SoftwareTrial.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

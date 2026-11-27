@@ -175,6 +175,7 @@ docs/SecretImportResult.md
 docs/SecretList.md
 docs/SecretPut.md
 docs/SecretsApi.md
+docs/SoftwareTrial.md
 docs/SpendingLimit.md
 docs/SshKeysApi.md
 docs/StreamOptions.md
@@ -399,6 +400,7 @@ src/models/SecretImportRequest.ts
 src/models/SecretImportResult.ts
 src/models/SecretList.ts
 src/models/SecretPut.ts
+src/models/SoftwareTrial.ts
 src/models/SpendingLimit.ts
 src/models/StreamOptions.ts
 src/models/SupplierMachineView.ts

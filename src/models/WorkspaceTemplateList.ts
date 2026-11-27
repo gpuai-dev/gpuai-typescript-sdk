@@ -33,6 +33,24 @@ export interface WorkspaceTemplateList {
      * @memberof WorkspaceTemplateList
      */
     data?: Array<WorkspaceTemplate>;
+    /**
+     * Storage price of a saved folder, USD per GB-month (1 GB = 1e9 bytes), charged hourly.
+     * @type {number}
+     * @memberof WorkspaceTemplateList
+     */
+    storagePriceGbMonth?: number;
+    /**
+     * The most a workspace's saved folder may hold.
+     * @type {number}
+     * @memberof WorkspaceTemplateList
+     */
+    storageLimitBytes?: number;
+    /**
+     * How often a running workspace saves its folder, besides every stop. 0 means only when it stops.
+     * @type {number}
+     * @memberof WorkspaceTemplateList
+     */
+    saveIntervalSeconds?: number;
 }
 
 /**
@@ -53,6 +71,9 @@ export function WorkspaceTemplateListFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'data': json['data'] == null ? undefined : ((json['data'] as Array<any>).map(WorkspaceTemplateFromJSON)),
+        'storagePriceGbMonth': json['storage_price_gb_month'] == null ? undefined : json['storage_price_gb_month'],
+        'storageLimitBytes': json['storage_limit_bytes'] == null ? undefined : json['storage_limit_bytes'],
+        'saveIntervalSeconds': json['save_interval_seconds'] == null ? undefined : json['save_interval_seconds'],
     };
 }
 
@@ -68,6 +89,9 @@ export function WorkspaceTemplateListToJSONTyped(value?: WorkspaceTemplateList |
     return {
         
         'data': value['data'] == null ? undefined : ((value['data'] as Array<any>).map(WorkspaceTemplateToJSON)),
+        'storage_price_gb_month': value['storagePriceGbMonth'],
+        'storage_limit_bytes': value['storageLimitBytes'],
+        'save_interval_seconds': value['saveIntervalSeconds'],
     };
 }
 

@@ -7,6 +7,9 @@
 Name | Type
 ------------ | -------------
 `data` | [Array&lt;WorkspaceTemplate&gt;](WorkspaceTemplate.md)
+`storagePriceGbMonth` | number
+`storageLimitBytes` | number
+`saveIntervalSeconds` | number
 
 ## Example
 
@@ -16,6 +19,9 @@ import type { WorkspaceTemplateList } from '@gpuai/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "data": null,
+  "storagePriceGbMonth": null,
+  "storageLimitBytes": null,
+  "saveIntervalSeconds": null,
 } satisfies WorkspaceTemplateList
 
 console.log(example)

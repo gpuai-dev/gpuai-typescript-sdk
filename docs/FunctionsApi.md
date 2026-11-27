@@ -13,6 +13,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**getFunction**](FunctionsApi.md#getfunction) | **GET** /functions/{id} | Get a function |
 | [**getFunctionRun**](FunctionsApi.md#getfunctionrun) | **GET** /functions/{id}/runs/{run_id} | Get a run |
 | [**getFunctionRunLogs**](FunctionsApi.md#getfunctionrunlogs) | **GET** /functions/{id}/runs/{run_id}/logs | Read a run\&#39;s output |
+| [**getFunctionTrial**](FunctionsApi.md#getfunctiontrial) | **GET** /functions/trial | Whether this organization\&#39;s first function runs are free |
 | [**listFunctionRuns**](FunctionsApi.md#listfunctionruns) | **GET** /functions/{id}/runs | List a function\&#39;s runs |
 | [**listFunctions**](FunctionsApi.md#listfunctions) | **GET** /functions | List functions |
 
@@ -731,6 +732,71 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | No such function, version or run in the caller\&#39;s organization. |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getFunctionTrial
+
+> SoftwareTrial getFunctionTrial()
+
+Whether this organization\&#39;s first function runs are free
+
+Reports the Functions free trial for this organization. When the deployment runs one, an organization\&#39;s first function runs are free up to &#x60;cap_cents&#x60;. What their machines are billed, start and idle time included, is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Functions before the trial started. &#x60;enabled&#x60; is false when there is no trial. Requires the &#x60;functions:read&#x60; scope.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  FunctionsApi,
+} from '@gpuai/sdk';
+import type { GetFunctionTrialRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new FunctionsApi(config);
+
+  try {
+    const data = await api.getFunctionTrial();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SoftwareTrial**](SoftwareTrial.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 

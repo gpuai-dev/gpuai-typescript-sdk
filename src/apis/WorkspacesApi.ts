@@ -24,6 +24,11 @@ import {
     ProblemToJSON,
 } from '../models/Problem';
 import {
+    type SoftwareTrial,
+    SoftwareTrialFromJSON,
+    SoftwareTrialToJSON,
+} from '../models/SoftwareTrial';
+import {
     type Workspace,
     WorkspaceFromJSON,
     WorkspaceToJSON,
@@ -247,7 +252,7 @@ export class WorkspacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns one workspace with its recent machines and its GPU and storage cost so far. Requires the `instances:read` scope.
+     * Returns one workspace with its recent machines and its GPU and storage cost so far. A deleted workspace stays readable with status `deleted` and its final cost; the list leaves it out. Requires the `instances:read` scope.
      * Get a workspace
      */
     async getWorkspaceRaw(requestParameters: GetWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Workspace>> {
@@ -258,11 +263,58 @@ export class WorkspacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns one workspace with its recent machines and its GPU and storage cost so far. Requires the `instances:read` scope.
+     * Returns one workspace with its recent machines and its GPU and storage cost so far. A deleted workspace stays readable with status `deleted` and its final cost; the list leaves it out. Requires the `instances:read` scope.
      * Get a workspace
      */
     async getWorkspace(requestParameters: GetWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Workspace> {
         const response = await this.getWorkspaceRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getWorkspaceTrial without sending the request
+     */
+    async getWorkspaceTrialRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/workspaces/trial`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Reports the Workspaces free trial for this organization. When the deployment runs one, an organization\'s first Cloud IDE sessions are free up to `cap_cents`. What their GPU machines and saved folder storage are billed is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Workspaces before the trial started. `enabled` is false when there is no trial. Requires the `instances:read` scope.
+     * Whether this organization\'s first Cloud IDE sessions are free
+     */
+    async getWorkspaceTrialRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SoftwareTrial>> {
+        const requestOptions = await this.getWorkspaceTrialRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SoftwareTrialFromJSON(jsonValue));
+    }
+
+    /**
+     * Reports the Workspaces free trial for this organization. When the deployment runs one, an organization\'s first Cloud IDE sessions are free up to `cap_cents`. What their GPU machines and saved folder storage are billed is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Workspaces before the trial started. `enabled` is false when there is no trial. Requires the `instances:read` scope.
+     * Whether this organization\'s first Cloud IDE sessions are free
+     */
+    async getWorkspaceTrial(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SoftwareTrial> {
+        const response = await this.getWorkspaceTrialRaw(initOverrides);
         return await response.value();
     }
 

@@ -124,11 +124,17 @@ export interface Workspace {
      */
     storagePriceGbMonth?: number;
     /**
-     * 
+     * When the folder was last saved (while running or on stop).
      * @type {Date}
      * @memberof Workspace
      */
     savedAt?: Date | null;
+    /**
+     * How often the folder is saved while the workspace runs, besides every stop. 0 means only when it stops.
+     * @type {number}
+     * @memberof Workspace
+     */
+    saveIntervalSeconds?: number;
     /**
      * GPU time so far, USD.
      * @type {number}
@@ -183,7 +189,8 @@ export const WorkspaceStatusEnum = {
     Stopping: 'stopping',
     Stopped: 'stopped',
     Failed: 'failed',
-    Deleting: 'deleting'
+    Deleting: 'deleting',
+    Deleted: 'deleted'
 } as const;
 export type WorkspaceStatusEnum = typeof WorkspaceStatusEnum[keyof typeof WorkspaceStatusEnum];
 
@@ -222,6 +229,7 @@ export function WorkspaceFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'storageLimitBytes': json['storage_limit_bytes'] == null ? undefined : json['storage_limit_bytes'],
         'storagePriceGbMonth': json['storage_price_gb_month'] == null ? undefined : json['storage_price_gb_month'],
         'savedAt': json['saved_at'] === undefined ? undefined : json['saved_at'] === null ? null : (new Date(json['saved_at'])),
+        'saveIntervalSeconds': json['save_interval_seconds'] == null ? undefined : json['save_interval_seconds'],
         'gpuCost': json['gpu_cost'] == null ? undefined : json['gpu_cost'],
         'storageCost': json['storage_cost'] == null ? undefined : json['storage_cost'],
         'cost': json['cost'] == null ? undefined : json['cost'],
@@ -260,6 +268,7 @@ export function WorkspaceToJSONTyped(value?: Workspace | null, ignoreDiscriminat
         'storage_limit_bytes': value['storageLimitBytes'],
         'storage_price_gb_month': value['storagePriceGbMonth'],
         'saved_at': value['savedAt'] == null ? value['savedAt'] : value['savedAt'].toISOString(),
+        'save_interval_seconds': value['saveIntervalSeconds'],
         'gpu_cost': value['gpuCost'],
         'storage_cost': value['storageCost'],
         'cost': value['cost'],

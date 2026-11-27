@@ -23,6 +23,7 @@ Name | Type
 `storageLimitBytes` | number
 `storagePriceGbMonth` | number
 `savedAt` | Date
+`saveIntervalSeconds` | number
 `gpuCost` | number
 `storageCost` | number
 `cost` | number
@@ -55,6 +56,7 @@ const example = {
   "storageLimitBytes": null,
   "storagePriceGbMonth": null,
   "savedAt": null,
+  "saveIntervalSeconds": null,
   "gpuCost": null,
   "storageCost": null,
   "cost": null,

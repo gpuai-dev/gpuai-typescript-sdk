@@ -95,7 +95,7 @@ export interface Operation {
      */
     warnings?: Array<string>;
     /**
-     * Advisory pointer to Jobs (POST /jobs), present only on the synchronous 202 from POST /instances and only on some launches: when the request is a one-off batch run, or the organization launched many instances in the last 24 hours that each ran for less than 15 minutes. Same text as the GPUAI-Hint header. Never on GET /operations/{id} polls, and it never changes the launch.
+     * Advisory line, present only on the synchronous 202 from POST /instances and only on some launches: a pointer to Jobs (POST /jobs) when the request is a one-off batch run, or the organization launched many instances in the last 24 hours that each ran for less than an hour; otherwise, when the organization is eligible for one, the free trial of the Cloud IDE, Ray clusters, or Functions. Same text as the GPUAI-Hint header. Never on GET /operations/{id} polls, and it never changes the launch.
      * @type {string}
      * @memberof Operation
      */

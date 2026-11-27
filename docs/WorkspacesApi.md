@@ -7,6 +7,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**createWorkspace**](WorkspacesApi.md#createworkspace) | **POST** /workspaces | Create a workspace |
 | [**deleteWorkspace**](WorkspacesApi.md#deleteworkspace) | **DELETE** /workspaces/{id} | Delete a workspace |
 | [**getWorkspace**](WorkspacesApi.md#getworkspace) | **GET** /workspaces/{id} | Get a workspace |
+| [**getWorkspaceTrial**](WorkspacesApi.md#getworkspacetrial) | **GET** /workspaces/trial | Whether this organization\&#39;s first Cloud IDE sessions are free |
 | [**listWorkspaceGPUTypes**](WorkspacesApi.md#listworkspacegputypes) | **GET** /workspaces/gpu-types | List the GPUs workspaces can start on now |
 | [**listWorkspaceTemplates**](WorkspacesApi.md#listworkspacetemplates) | **GET** /workspace-templates | List workspace templates |
 | [**listWorkspaces**](WorkspacesApi.md#listworkspaces) | **GET** /workspaces | List workspaces |
@@ -170,7 +171,7 @@ example().catch(console.error);
 
 Get a workspace
 
-Returns one workspace with its recent machines and its GPU and storage cost so far. Requires the &#x60;instances:read&#x60; scope.
+Returns one workspace with its recent machines and its GPU and storage cost so far. A deleted workspace stays readable with status &#x60;deleted&#x60; and its final cost; the list leaves it out. Requires the &#x60;instances:read&#x60; scope.
 
 ### Example
 
@@ -232,6 +233,71 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | Error response (RFC 7807) |  -  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getWorkspaceTrial
+
+> SoftwareTrial getWorkspaceTrial()
+
+Whether this organization\&#39;s first Cloud IDE sessions are free
+
+Reports the Workspaces free trial for this organization. When the deployment runs one, an organization\&#39;s first Cloud IDE sessions are free up to &#x60;cap_cents&#x60;. What their GPU machines and saved folder storage are billed is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Workspaces before the trial started. &#x60;enabled&#x60; is false when there is no trial. Requires the &#x60;instances:read&#x60; scope.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  WorkspacesApi,
+} from '@gpuai/sdk';
+import type { GetWorkspaceTrialRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new WorkspacesApi(config);
+
+  try {
+    const data = await api.getWorkspaceTrial();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SoftwareTrial**](SoftwareTrial.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

@@ -63,6 +63,11 @@ import {
     ProblemFromJSON,
     ProblemToJSON,
 } from '../models/Problem';
+import {
+    type SoftwareTrial,
+    SoftwareTrialFromJSON,
+    SoftwareTrialToJSON,
+} from '../models/SoftwareTrial';
 
 export interface ActivateFunctionVersionRequest {
     id: string;
@@ -712,6 +717,53 @@ export class FunctionsApi extends runtime.BaseAPI {
      */
     async getFunctionRunLogs(requestParameters: GetFunctionRunLogsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunctionRunLogs> {
         const response = await this.getFunctionRunLogsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getFunctionTrial without sending the request
+     */
+    async getFunctionTrialRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/functions/trial`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Reports the Functions free trial for this organization. When the deployment runs one, an organization\'s first function runs are free up to `cap_cents`. What their machines are billed, start and idle time included, is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Functions before the trial started. `enabled` is false when there is no trial. Requires the `functions:read` scope.
+     * Whether this organization\'s first function runs are free
+     */
+    async getFunctionTrialRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SoftwareTrial>> {
+        const requestOptions = await this.getFunctionTrialRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SoftwareTrialFromJSON(jsonValue));
+    }
+
+    /**
+     * Reports the Functions free trial for this organization. When the deployment runs one, an organization\'s first function runs are free up to `cap_cents`. What their machines are billed, start and idle time included, is credited back to its balance as it is billed, until the credits reach the cap. One trial per organization, for organizations that had not used Functions before the trial started. `enabled` is false when there is no trial. Requires the `functions:read` scope.
+     * Whether this organization\'s first function runs are free
+     */
+    async getFunctionTrial(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SoftwareTrial> {
+        const response = await this.getFunctionTrialRaw(initOverrides);
         return await response.value();
     }
 
