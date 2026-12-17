@@ -85,7 +85,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **403** | &#x60;region_not_supported&#x60; — GPU.ai can\&#39;t provide this service in the caller\&#39;s country or region. Returned only for new spending (launches, deposits, key minting); reading, stopping and deleting resources are never refused, and support stays reachable.  |  -  |
-| **201** | Created; starting. |  -  |
+| **201** | Created; starting. |  * GPUAI-Warning -  <br>  |
 | **404** | Error response (RFC 7807) |  -  |
 | **0** | Error response (RFC 7807) |  -  |
 

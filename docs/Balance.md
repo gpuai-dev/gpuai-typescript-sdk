@@ -1,7 +1,7 @@
 
 # Balance
 
-The organization\'s credit balance with its auto-pay configuration and live burn rate. Mirrors the dashboard\'s balance contract field for field. No payment-instrument detail appears here — saved cards live behind separate admin-only routes. 
+The organization\'s credit balance with its auto top up configuration (the `auto_pay_*` fields, named for the feature\'s earlier name, auto-pay) and live burn rate. Mirrors the dashboard\'s balance contract field for field. No payment-instrument detail appears here — saved cards live behind separate admin-only routes. 
 
 ## Properties
 

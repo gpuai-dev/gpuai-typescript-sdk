@@ -11,6 +11,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**getEndpoint**](EndpointsApi.md#getendpoint) | **GET** /endpoints/{id} | Get a model endpoint |
 | [**listEndpointModels**](EndpointsApi.md#listendpointmodels) | **GET** /endpoints/{id}/openai/v1/models | List the model an endpoint serves (OpenAI-compatible) |
 | [**listEndpoints**](EndpointsApi.md#listendpoints) | **GET** /endpoints | List model endpoints |
+| [**updateEndpoint**](EndpointsApi.md#updateendpoint) | **PATCH** /endpoints/{id} | Change a model endpoint\&#39;s autoscaling settings |
 
 
 
@@ -538,6 +539,85 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The organization\&#39;s endpoints. |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateEndpoint
+
+> Endpoint updateEndpoint(id, endpointUpdate)
+
+Change a model endpoint\&#39;s autoscaling settings
+
+Changes min_replicas, max_replicas, idle_timeout, target_concurrency, or max_price_per_hour. Omitted fields keep their value. The autoscaler applies the change within seconds: a higher min_replicas starts machines, and a lower max_replicas drains the extra ones. A new max_price_per_hour applies to machines started after the change. Requires the &#x60;functions:write&#x60; scope.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  EndpointsApi,
+} from '@gpuai/sdk';
+import type { UpdateEndpointRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new EndpointsApi(config);
+
+  const body = {
+    // string | The endpoint\'s id.
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // EndpointUpdate
+    endpointUpdate: ...,
+  } satisfies UpdateEndpointRequest;
+
+  try {
+    const data = await api.updateEndpoint(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | The endpoint\&#39;s id. | [Defaults to `undefined`] |
+| **endpointUpdate** | [EndpointUpdate](EndpointUpdate.md) |  | |
+
+### Return type
+
+[**Endpoint**](Endpoint.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The endpoint with its new settings. |  -  |
+| **400** | Error response (RFC 7807) |  -  |
+| **404** | Error response (RFC 7807) |  -  |
+| **422** | Error response (RFC 7807) |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 

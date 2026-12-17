@@ -82,6 +82,7 @@ export interface EndpointMachine {
 export const EndpointMachineStatusEnum = {
     Launching: 'launching',
     Ready: 'ready',
+    Draining: 'draining',
     Terminating: 'terminating',
     Terminated: 'terminated'
 } as const;

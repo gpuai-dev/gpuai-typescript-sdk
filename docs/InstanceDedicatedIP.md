@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `address` | string
 `ports` | Array&lt;number&gt;
+`proxyProtocolPorts` | Array&lt;number&gt;
 `status` | string
 `suspendReason` | string
 `hourlyFee` | number
@@ -25,6 +26,7 @@ import type { InstanceDedicatedIP } from '@gpuai/sdk'
 const example = {
   "address": 203.0.113.7,
   "ports": [80, 443],
+  "proxyProtocolPorts": [443],
   "status": null,
   "suspendReason": null,
   "hourlyFee": null,

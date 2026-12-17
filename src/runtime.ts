@@ -75,7 +75,7 @@ export class Configuration {
     }
 
     get headers(): HTTPHeaders | undefined {
-        return { 'User-Agent': 'gpuai-sdk-ts/0.5.11', ...this.configuration.headers };
+        return { 'User-Agent': 'gpuai-sdk-ts/0.5.12', ...this.configuration.headers };
     }
 
     get credentials(): RequestCredentials | undefined {

@@ -1,4 +1,4 @@
-# @gpuai/sdk@0.5.11
+# @gpuai/sdk@0.5.12
 
 A TypeScript SDK client for the api.gpu.ai API.
 
@@ -79,6 +79,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *ClustersApi* | [**deleteCluster**](docs/ClustersApi.md#deletecluster) | **DELETE** /clusters/{id} | Delete a cluster
 *ClustersApi* | [**deleteClusterQueue**](docs/ClustersApi.md#deleteclusterqueue) | **DELETE** /clusters/{id}/queues/{name} | Delete a scheduler queue
 *ClustersApi* | [**getCluster**](docs/ClustersApi.md#getcluster) | **GET** /clusters/{id} | Get a cluster
+*ClustersApi* | [**getClusterGPUMetrics**](docs/ClustersApi.md#getclustergpumetrics) | **GET** /clusters/{id}/gpu-metrics | Read the GPU metrics of a cluster
 *ClustersApi* | [**getClusterKubeconfig**](docs/ClustersApi.md#getclusterkubeconfig) | **GET** /clusters/{id}/kubeconfig | Get a kubeconfig for a cluster
 *ClustersApi* | [**getClusterTrial**](docs/ClustersApi.md#getclustertrial) | **GET** /clusters/trial | Whether this organization\&#39;s first Ray clusters are free
 *ClustersApi* | [**kubernetesProxyGet**](docs/ClustersApi.md#kubernetesproxyget) | **GET** /clusters/{id}/kubernetes/{path} | Kubernetes API (GET)
@@ -103,6 +104,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *EndpointsApi* | [**getEndpoint**](docs/EndpointsApi.md#getendpoint) | **GET** /endpoints/{id} | Get a model endpoint
 *EndpointsApi* | [**listEndpointModels**](docs/EndpointsApi.md#listendpointmodels) | **GET** /endpoints/{id}/openai/v1/models | List the model an endpoint serves (OpenAI-compatible)
 *EndpointsApi* | [**listEndpoints**](docs/EndpointsApi.md#listendpoints) | **GET** /endpoints | List model endpoints
+*EndpointsApi* | [**updateEndpoint**](docs/EndpointsApi.md#updateendpoint) | **PATCH** /endpoints/{id} | Change a model endpoint\&#39;s autoscaling settings
 *EnvironmentsApi* | [**getEnvironments**](docs/EnvironmentsApi.md#getenvironments) | **GET** /environments | List launch environments (no auth required)
 *FineTuningApi* | [**cancelFineTuningJob**](docs/FineTuningApi.md#cancelfinetuningjob) | **POST** /fine_tuning/jobs/{id}/cancel | Cancel a fine-tuning job (OpenAI-compatible)
 *FineTuningApi* | [**createFile**](docs/FineTuningApi.md#createfile) | **POST** /files | Upload a fine-tuning dataset file (OpenAI-compatible)
@@ -142,11 +144,12 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *InstancesApi* | [**getInstance**](docs/InstancesApi.md#getinstance) | **GET** /instances/{id} | Get an instance
 *InstancesApi* | [**getInstanceGpuSuggestion**](docs/InstancesApi.md#getinstancegpusuggestion) | **GET** /instances/{id}/gpu-suggestion | Suggest a lower-priced GPU for an instance
 *InstancesApi* | [**listInstances**](docs/InstancesApi.md#listinstances) | **GET** /instances | List instances
-*InstancesApi* | [**updateInstance**](docs/InstancesApi.md#updateinstanceoperation) | **PATCH** /instances/{id} | Update an instance (rename only in v1)
+*InstancesApi* | [**updateInstance**](docs/InstancesApi.md#updateinstanceoperation) | **PATCH** /instances/{id} | Update an instance (name, and dedicated IP PROXY protocol)
 *JobsApi* | [**cancelJob**](docs/JobsApi.md#canceljob) | **POST** /jobs/{id}/cancel | Cancel a job
 *JobsApi* | [**createJob**](docs/JobsApi.md#createjob) | **POST** /jobs | Submit a job
 *JobsApi* | [**createJobInput**](docs/JobsApi.md#createjobinput) | **POST** /jobs/inputs | Upload a file for a job to read
 *JobsApi* | [**getJob**](docs/JobsApi.md#getjob) | **GET** /jobs/{id} | Get a job
+*JobsApi* | [**getJobGPUMetrics**](docs/JobsApi.md#getjobgpumetrics) | **GET** /jobs/{id}/gpu-metrics | Read the GPU metrics of a job
 *JobsApi* | [**getJobLogs**](docs/JobsApi.md#getjoblogs) | **GET** /jobs/{id}/logs | Read a job\&#39;s output
 *JobsApi* | [**getJobOutputs**](docs/JobsApi.md#getjoboutputs) | **GET** /jobs/{id}/outputs | Download what a job wrote to /outputs
 *JobsApi* | [**getJobTelemetry**](docs/JobsApi.md#getjobtelemetry) | **GET** /jobs/{id}/telemetry | Read a job\&#39;s GPU memory telemetry
@@ -163,6 +166,24 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *RegistryCredentialsApi* | [**createRegistryCredential**](docs/RegistryCredentialsApi.md#createregistrycredentialoperation) | **POST** /registry-credentials | Store a registry credential
 *RegistryCredentialsApi* | [**deleteRegistryCredential**](docs/RegistryCredentialsApi.md#deleteregistrycredential) | **DELETE** /registry-credentials/{id} | Delete a registry credential
 *RegistryCredentialsApi* | [**listRegistryCredentials**](docs/RegistryCredentialsApi.md#listregistrycredentials) | **GET** /registry-credentials | List registry credentials
+*SandboxesApi* | [**cancelSandboxExec**](docs/SandboxesApi.md#cancelsandboxexec) | **POST** /sandboxes/{id}/execs/{exec_id}/cancel | Cancel a command
+*SandboxesApi* | [**closeSandboxPort**](docs/SandboxesApi.md#closesandboxport) | **DELETE** /sandboxes/{id}/ports/{port} | Close a sandbox port
+*SandboxesApi* | [**createSandbox**](docs/SandboxesApi.md#createsandbox) | **POST** /sandboxes | Create a sandbox
+*SandboxesApi* | [**downloadSandboxFile**](docs/SandboxesApi.md#downloadsandboxfile) | **GET** /sandboxes/{id}/files/content | Download a file from a sandbox
+*SandboxesApi* | [**execSandbox**](docs/SandboxesApi.md#execsandbox) | **POST** /sandboxes/{id}/exec | Run a command or Python code
+*SandboxesApi* | [**getSandbox**](docs/SandboxesApi.md#getsandbox) | **GET** /sandboxes/{id} | Get a sandbox
+*SandboxesApi* | [**getSandboxExec**](docs/SandboxesApi.md#getsandboxexec) | **GET** /sandboxes/{id}/execs/{exec_id} | Get a command
+*SandboxesApi* | [**getSandboxExecOutput**](docs/SandboxesApi.md#getsandboxexecoutput) | **GET** /sandboxes/{id}/execs/{exec_id}/output | Read a command\&#39;s output
+*SandboxesApi* | [**getSandboxLimits**](docs/SandboxesApi.md#getsandboxlimits) | **GET** /sandboxes/limits | Get sandbox limits
+*SandboxesApi* | [**getSandboxTrial**](docs/SandboxesApi.md#getsandboxtrial) | **GET** /sandboxes/trial | Whether this organization\&#39;s first sandboxes are free
+*SandboxesApi* | [**listSandboxExecs**](docs/SandboxesApi.md#listsandboxexecs) | **GET** /sandboxes/{id}/execs | List a sandbox\&#39;s commands
+*SandboxesApi* | [**listSandboxFiles**](docs/SandboxesApi.md#listsandboxfiles) | **GET** /sandboxes/{id}/files | List files in a sandbox
+*SandboxesApi* | [**listSandboxGPUTypes**](docs/SandboxesApi.md#listsandboxgputypes) | **GET** /sandboxes/gpu-types | List GPU types for sandboxes
+*SandboxesApi* | [**listSandboxPorts**](docs/SandboxesApi.md#listsandboxports) | **GET** /sandboxes/{id}/ports | List a sandbox\&#39;s open ports
+*SandboxesApi* | [**listSandboxes**](docs/SandboxesApi.md#listsandboxes) | **GET** /sandboxes | List sandboxes
+*SandboxesApi* | [**openSandboxPort**](docs/SandboxesApi.md#opensandboxport) | **POST** /sandboxes/{id}/ports | Open a port as a private link
+*SandboxesApi* | [**terminateSandbox**](docs/SandboxesApi.md#terminatesandbox) | **DELETE** /sandboxes/{id} | Terminate a sandbox
+*SandboxesApi* | [**uploadSandboxFile**](docs/SandboxesApi.md#uploadsandboxfile) | **PUT** /sandboxes/{id}/files/content | Upload a file to a sandbox
 *SecretsApi* | [**createSecret**](docs/SecretsApi.md#createsecret) | **POST** /secrets | Create a secret
 *SecretsApi* | [**deleteSecret**](docs/SecretsApi.md#deletesecret) | **DELETE** /secrets/{name} | Delete a secret
 *SecretsApi* | [**getSecret**](docs/SecretsApi.md#getsecret) | **GET** /secrets/{name} | Get a secret\&#39;s metadata
@@ -173,6 +194,21 @@ All URIs are relative to *https://api.gpu.ai/v1*
 *SshKeysApi* | [**deleteSshKey**](docs/SshKeysApi.md#deletesshkey) | **DELETE** /ssh-keys/{id} | Delete an SSH key (idempotent — 404 on already-gone per D-07)
 *SshKeysApi* | [**getSshKey**](docs/SshKeysApi.md#getsshkey) | **GET** /ssh-keys/{id} | Get an SSH key
 *SshKeysApi* | [**listSshKeys**](docs/SshKeysApi.md#listsshkeys) | **GET** /ssh-keys | List SSH keys
+*StorageApi* | [**createStorageBucket**](docs/StorageApi.md#createstoragebucketoperation) | **POST** /storage/buckets | Create a bucket
+*StorageApi* | [**createStorageKey**](docs/StorageApi.md#createstoragekey) | **POST** /storage/keys | Create an access key
+*StorageApi* | [**createStorageMount**](docs/StorageApi.md#createstoragemountoperation) | **POST** /storage/mounts | Mount a bucket as a shared folder
+*StorageApi* | [**deleteStorageBucket**](docs/StorageApi.md#deletestoragebucket) | **DELETE** /storage/buckets/{name} | Delete a bucket
+*StorageApi* | [**deleteStorageMount**](docs/StorageApi.md#deletestoragemount) | **DELETE** /storage/mounts/{id} | Detach a shared folder
+*StorageApi* | [**getStorage**](docs/StorageApi.md#getstorage) | **GET** /storage | Get the storage endpoint, prices, and usage
+*StorageApi* | [**getStorageBucket**](docs/StorageApi.md#getstoragebucket) | **GET** /storage/buckets/{name} | Get a bucket
+*StorageApi* | [**getStorageMountScript**](docs/StorageApi.md#getstoragemountscript) | **GET** /storage/mount-script | Fetch the shared folder install script (machine side)
+*StorageApi* | [**getStorageTrial**](docs/StorageApi.md#getstoragetrial) | **GET** /storage/trial | Whether this organization\&#39;s first storage is free
+*StorageApi* | [**getStorageUsage**](docs/StorageApi.md#getstorageusage) | **GET** /storage/usage | Get storage usage and charges
+*StorageApi* | [**listStorageBuckets**](docs/StorageApi.md#liststoragebuckets) | **GET** /storage/buckets | List buckets
+*StorageApi* | [**listStorageKeys**](docs/StorageApi.md#liststoragekeys) | **GET** /storage/keys | List access keys
+*StorageApi* | [**listStorageMounts**](docs/StorageApi.md#liststoragemounts) | **GET** /storage/mounts | List shared folders
+*StorageApi* | [**revokeStorageKey**](docs/StorageApi.md#revokestoragekey) | **DELETE** /storage/keys/{id} | Revoke an access key
+*StorageApi* | [**shareStorageObject**](docs/StorageApi.md#sharestorageobject) | **POST** /storage/buckets/{name}/share | Create a download link that expires
 *TemplatesApi* | [**getTemplate**](docs/TemplatesApi.md#gettemplate) | **GET** /templates/{id} | Get one deployable application template
 *TemplatesApi* | [**listTemplates**](docs/TemplatesApi.md#listtemplates) | **GET** /templates | List deployable application templates
 *UsageApi* | [**listUsage**](docs/UsageApi.md#listusage) | **GET** /usage | Time-bucketed usage
@@ -252,11 +288,17 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [CreateInstanceRequestPortsInner](docs/CreateInstanceRequestPortsInner.md)
 - [CreateRegistryCredentialRequest](docs/CreateRegistryCredentialRequest.md)
 - [CreateSshKeyRequest](docs/CreateSshKeyRequest.md)
+- [CreateStorageAccessKeyRequest](docs/CreateStorageAccessKeyRequest.md)
+- [CreateStorageBucketRequest](docs/CreateStorageBucketRequest.md)
+- [CreateStorageMountRequest](docs/CreateStorageMountRequest.md)
 - [CreateWebhookEndpointRequest](docs/CreateWebhookEndpointRequest.md)
+- [CreatedStorageAccessKey](docs/CreatedStorageAccessKey.md)
+- [CreatedStorageMount](docs/CreatedStorageMount.md)
 - [CryptoDeposit](docs/CryptoDeposit.md)
 - [DataRetention](docs/DataRetention.md)
 - [DedicatedIPOffer](docs/DedicatedIPOffer.md)
 - [DedicatedIPRequest](docs/DedicatedIPRequest.md)
+- [DedicatedIPUpdate](docs/DedicatedIPUpdate.md)
 - [Embedding](docs/Embedding.md)
 - [EmbeddingsRequest](docs/EmbeddingsRequest.md)
 - [EmbeddingsRequestInput](docs/EmbeddingsRequestInput.md)
@@ -267,6 +309,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [EndpointList](docs/EndpointList.md)
 - [EndpointMachine](docs/EndpointMachine.md)
 - [EndpointReplicaCounts](docs/EndpointReplicaCounts.md)
+- [EndpointUpdate](docs/EndpointUpdate.md)
 - [Environments](docs/Environments.md)
 - [FileObject](docs/FileObject.md)
 - [FineTuningJob](docs/FineTuningJob.md)
@@ -286,6 +329,9 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [FunctionRunLogs](docs/FunctionRunLogs.md)
 - [FunctionUpload](docs/FunctionUpload.md)
 - [FunctionVersion](docs/FunctionVersion.md)
+- [GPUMetrics](docs/GPUMetrics.md)
+- [GPUMetricsChartsInner](docs/GPUMetricsChartsInner.md)
+- [GPUMetricsChartsInnerSeriesInner](docs/GPUMetricsChartsInnerSeriesInner.md)
 - [GPUStockList](docs/GPUStockList.md)
 - [GPUStockType](docs/GPUStockType.md)
 - [GPUType](docs/GPUType.md)
@@ -348,6 +394,22 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [RegistryCredential](docs/RegistryCredential.md)
 - [SSHKey](docs/SSHKey.md)
 - [SSHKeyPage](docs/SSHKeyPage.md)
+- [Sandbox](docs/Sandbox.md)
+- [SandboxCreate](docs/SandboxCreate.md)
+- [SandboxExec](docs/SandboxExec.md)
+- [SandboxExecList](docs/SandboxExecList.md)
+- [SandboxExecOutput](docs/SandboxExecOutput.md)
+- [SandboxExecRequest](docs/SandboxExecRequest.md)
+- [SandboxFileEntry](docs/SandboxFileEntry.md)
+- [SandboxFileList](docs/SandboxFileList.md)
+- [SandboxFileWritten](docs/SandboxFileWritten.md)
+- [SandboxLimits](docs/SandboxLimits.md)
+- [SandboxList](docs/SandboxList.md)
+- [SandboxMount](docs/SandboxMount.md)
+- [SandboxOutputChunk](docs/SandboxOutputChunk.md)
+- [SandboxPort](docs/SandboxPort.md)
+- [SandboxPortList](docs/SandboxPortList.md)
+- [SandboxPortOpen](docs/SandboxPortOpen.md)
 - [SavedCard](docs/SavedCard.md)
 - [Secret](docs/Secret.md)
 - [SecretCreate](docs/SecretCreate.md)
@@ -358,6 +420,18 @@ All URIs are relative to *https://api.gpu.ai/v1*
 - [SecretPut](docs/SecretPut.md)
 - [SoftwareTrial](docs/SoftwareTrial.md)
 - [SpendingLimit](docs/SpendingLimit.md)
+- [StorageAccessKey](docs/StorageAccessKey.md)
+- [StorageAccessKeyList](docs/StorageAccessKeyList.md)
+- [StorageBucket](docs/StorageBucket.md)
+- [StorageBucketList](docs/StorageBucketList.md)
+- [StorageInfo](docs/StorageInfo.md)
+- [StorageMount](docs/StorageMount.md)
+- [StorageMountList](docs/StorageMountList.md)
+- [StorageMountSpec](docs/StorageMountSpec.md)
+- [StorageShareLink](docs/StorageShareLink.md)
+- [StorageShareRequest](docs/StorageShareRequest.md)
+- [StorageUsage](docs/StorageUsage.md)
+- [StorageUsageBucket](docs/StorageUsageBucket.md)
 - [StreamOptions](docs/StreamOptions.md)
 - [SupplierMachineView](docs/SupplierMachineView.md)
 - [Template](docs/Template.md)
@@ -410,7 +484,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0`
-- Package version: `0.5.11`
+- Package version: `0.5.12`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

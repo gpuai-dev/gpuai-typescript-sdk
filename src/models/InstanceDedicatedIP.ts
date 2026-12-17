@@ -32,6 +32,12 @@ export interface InstanceDedicatedIP {
      */
     ports: Array<number>;
     /**
+     * The forwarded ports with PROXY protocol v2 on. Connections on these ports reach your server with a PROXY protocol v2 header that carries the real client address. Empty when it is off for every port, which is the default.
+     * @type {Array<number>}
+     * @memberof InstanceDedicatedIP
+     */
+    proxyProtocolPorts?: Array<number>;
+    /**
      * active means traffic is forwarded. suspended means forwarding has stopped (see suspend_reason), for example after the transfer cap was reached. released means the address was returned because the instance terminated or failed.
      * @type {InstanceDedicatedIPStatusEnum}
      * @memberof InstanceDedicatedIP
@@ -107,6 +113,7 @@ export function InstanceDedicatedIPFromJSONTyped(json: any, ignoreDiscriminator:
         
         'address': json['address'],
         'ports': json['ports'],
+        'proxyProtocolPorts': json['proxy_protocol_ports'] == null ? undefined : json['proxy_protocol_ports'],
         'status': json['status'],
         'suspendReason': json['suspend_reason'] == null ? undefined : json['suspend_reason'],
         'hourlyFee': json['hourly_fee'],
@@ -129,6 +136,7 @@ export function InstanceDedicatedIPToJSONTyped(value?: InstanceDedicatedIP | nul
         
         'address': value['address'],
         'ports': value['ports'],
+        'proxy_protocol_ports': value['proxyProtocolPorts'],
         'status': value['status'],
         'suspend_reason': value['suspendReason'],
         'hourly_fee': value['hourlyFee'],

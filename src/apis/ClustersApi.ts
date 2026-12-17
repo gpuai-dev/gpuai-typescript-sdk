@@ -49,6 +49,11 @@ import {
     ClusterResizeToJSON,
 } from '../models/ClusterResize';
 import {
+    type GPUMetrics,
+    GPUMetricsFromJSON,
+    GPUMetricsToJSON,
+} from '../models/GPUMetrics';
+import {
     type GPUStockList,
     GPUStockListFromJSON,
     GPUStockListToJSON,
@@ -79,6 +84,11 @@ export interface DeleteClusterQueueRequest {
 
 export interface GetClusterRequest {
     id: string;
+}
+
+export interface GetClusterGPUMetricsRequest {
+    id: string;
+    range?: string;
 }
 
 export interface GetClusterKubeconfigRequest {
@@ -351,6 +361,65 @@ export class ClustersApi extends runtime.BaseAPI {
      */
     async getCluster(requestParameters: GetClusterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Cluster> {
         const response = await this.getClusterRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getClusterGPUMetrics without sending the request
+     */
+    async getClusterGPUMetricsRequestOpts(requestParameters: GetClusterGPUMetricsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getClusterGPUMetrics().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['range'] != null) {
+            queryParameters['range'] = requestParameters['range'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/clusters/{id}/gpu-metrics`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Utilization, memory, power, and temperature of every GPU of the cluster\'s machines, from NVIDIA DCGM Exporter (one reading every 15 seconds, kept in Prometheus for 150 days), at most 300 points per GPU. Machines are named by their Kubernetes node (node-0 is the head). `enabled` is false on a deployment without GPU Observability. Requires the `instances:read` scope. 
+     * Read the GPU metrics of a cluster
+     */
+    async getClusterGPUMetricsRaw(requestParameters: GetClusterGPUMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GPUMetrics>> {
+        const requestOptions = await this.getClusterGPUMetricsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GPUMetricsFromJSON(jsonValue));
+    }
+
+    /**
+     * Utilization, memory, power, and temperature of every GPU of the cluster\'s machines, from NVIDIA DCGM Exporter (one reading every 15 seconds, kept in Prometheus for 150 days), at most 300 points per GPU. Machines are named by their Kubernetes node (node-0 is the head). `enabled` is false on a deployment without GPU Observability. Requires the `instances:read` scope. 
+     * Read the GPU metrics of a cluster
+     */
+    async getClusterGPUMetrics(requestParameters: GetClusterGPUMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GPUMetrics> {
+        const response = await this.getClusterGPUMetricsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

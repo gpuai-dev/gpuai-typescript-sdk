@@ -40,7 +40,7 @@ export interface OperationError {
      */
     detail?: string;
     /**
-     * Present only when code is offering_unavailable: up to three live catalog rows of the same GPU type, count and tier, cheapest first. Pass one's offering_id as the new pin.
+     * Present when code is offering_unavailable, and when code is operation_failed because no capacity could be placed: up to three live catalog rows of the same GPU type, count and tier, cheapest first (for a launch that was not pinned and was limited to a region, rows in the other regions). Pass one's offering_id as the new pin.
      * @type {Array<OfferingAlternative>}
      * @memberof OperationError
      */

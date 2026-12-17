@@ -27,6 +27,13 @@ import {
     DedicatedIPRequestToJSON,
     DedicatedIPRequestToJSONTyped,
 } from './DedicatedIPRequest';
+import type { StorageMountSpec } from './StorageMountSpec';
+import {
+    StorageMountSpecFromJSON,
+    StorageMountSpecFromJSONTyped,
+    StorageMountSpecToJSON,
+    StorageMountSpecToJSONTyped,
+} from './StorageMountSpec';
 
 /**
  * 
@@ -160,6 +167,12 @@ export interface CreateInstanceRequest {
      * @memberof CreateInstanceRequest
      */
     secrets?: Array<string>;
+    /**
+     * Storage buckets to mount on the machine as shared folders when it starts, at most 8. The instance must be a virtual machine with root access: returns 422 `storage_mount_unsupported` when the pinned offering is not one or none is offered for the GPU type, and 422 `validation_failed` for a bucket the organization does not have, a bad path, or where Storage is not enabled for the account.
+     * @type {Array<StorageMountSpec>}
+     * @memberof CreateInstanceRequest
+     */
+    mounts?: Array<StorageMountSpec>;
 }
 
 
@@ -214,6 +227,7 @@ export function CreateInstanceRequestFromJSONTyped(json: any, ignoreDiscriminato
         'ports': json['ports'] == null ? undefined : ((json['ports'] as Array<any>).map(CreateInstanceRequestPortsInnerFromJSON)),
         'dedicatedIp': json['dedicated_ip'] == null ? undefined : DedicatedIPRequestFromJSON(json['dedicated_ip']),
         'secrets': json['secrets'] == null ? undefined : json['secrets'],
+        'mounts': json['mounts'] == null ? undefined : ((json['mounts'] as Array<any>).map(StorageMountSpecFromJSON)),
     };
 }
 
@@ -249,6 +263,7 @@ export function CreateInstanceRequestToJSONTyped(value?: CreateInstanceRequest |
         'ports': value['ports'] == null ? undefined : ((value['ports'] as Array<any>).map(CreateInstanceRequestPortsInnerToJSON)),
         'dedicated_ip': DedicatedIPRequestToJSON(value['dedicatedIp']),
         'secrets': value['secrets'],
+        'mounts': value['mounts'] == null ? undefined : ((value['mounts'] as Array<any>).map(StorageMountSpecToJSON)),
     };
 }
 

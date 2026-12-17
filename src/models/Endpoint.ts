@@ -113,6 +113,12 @@ export interface Endpoint {
      */
     replicas: EndpointReplicaCounts;
     /**
+     * Requests in flight or waiting for a machine when the autoscaler last looked, a few seconds ago at most.
+     * @type {number}
+     * @memberof Endpoint
+     */
+    inFlight: number;
+    /**
      * 
      * @type {number}
      * @memberof Endpoint
@@ -175,6 +181,7 @@ export function instanceOfEndpoint(value: object): value is Endpoint {
     if ((!('maxPricePerHour' in (value as Record<string, any>)) && !('max_price_per_hour' in (value as Record<string, any>))) || ((value as Record<string, any>)['maxPricePerHour'] === undefined && (value as Record<string, any>)['max_price_per_hour'] === undefined)) return false;
     if ((!('hfTokenSecret' in (value as Record<string, any>)) && !('hf_token_secret' in (value as Record<string, any>))) || ((value as Record<string, any>)['hfTokenSecret'] === undefined && (value as Record<string, any>)['hf_token_secret'] === undefined)) return false;
     if (!('replicas' in value) || value['replicas'] === undefined) return false;
+    if ((!('inFlight' in (value as Record<string, any>)) && !('in_flight' in (value as Record<string, any>))) || ((value as Record<string, any>)['inFlight'] === undefined && (value as Record<string, any>)['in_flight'] === undefined)) return false;
     if ((!('requestCount' in (value as Record<string, any>)) && !('request_count' in (value as Record<string, any>))) || ((value as Record<string, any>)['requestCount'] === undefined && (value as Record<string, any>)['request_count'] === undefined)) return false;
     if ((!('lastRequestAt' in (value as Record<string, any>)) && !('last_request_at' in (value as Record<string, any>))) || ((value as Record<string, any>)['lastRequestAt'] === undefined && (value as Record<string, any>)['last_request_at'] === undefined)) return false;
     if ((!('lastError' in (value as Record<string, any>)) && !('last_error' in (value as Record<string, any>))) || ((value as Record<string, any>)['lastError'] === undefined && (value as Record<string, any>)['last_error'] === undefined)) return false;
@@ -205,6 +212,7 @@ export function EndpointFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'maxPricePerHour': json['max_price_per_hour'],
         'hfTokenSecret': json['hf_token_secret'],
         'replicas': EndpointReplicaCountsFromJSON(json['replicas']),
+        'inFlight': json['in_flight'],
         'requestCount': json['request_count'],
         'lastRequestAt': (json['last_request_at'] == null ? null : new Date(json['last_request_at'])),
         'lastError': json['last_error'],
@@ -237,6 +245,7 @@ export function EndpointToJSONTyped(value?: Endpoint | null, ignoreDiscriminator
         'max_price_per_hour': value['maxPricePerHour'],
         'hf_token_secret': value['hfTokenSecret'],
         'replicas': EndpointReplicaCountsToJSON(value['replicas']),
+        'in_flight': value['inFlight'],
         'request_count': value['requestCount'],
         'last_request_at': value['lastRequestAt'] == null ? value['lastRequestAt'] : value['lastRequestAt'].toISOString(),
         'last_error': value['lastError'],

@@ -19,6 +19,7 @@ Name | Type
 `maxPricePerHour` | number
 `hfTokenSecret` | string
 `replicas` | [EndpointReplicaCounts](EndpointReplicaCounts.md)
+`inFlight` | number
 `requestCount` | number
 `lastRequestAt` | Date
 `lastError` | string
@@ -45,6 +46,7 @@ const example = {
   "maxPricePerHour": null,
   "hfTokenSecret": null,
   "replicas": null,
+  "inFlight": null,
   "requestCount": null,
   "lastRequestAt": null,
   "lastError": null,

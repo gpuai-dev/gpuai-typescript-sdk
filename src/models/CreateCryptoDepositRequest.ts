@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface CreateCryptoDepositRequest {
     /**
-     * Amount to deposit in USD cents. Must be at least the configured minimum (500 = $5.00 by default).
+     * Amount to deposit in USD cents. Must be at least the configured minimum (2500 = $25.00 by default).
      * 
      * @type {number}
      * @memberof CreateCryptoDepositRequest

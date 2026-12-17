@@ -8,6 +8,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**deleteCluster**](ClustersApi.md#deletecluster) | **DELETE** /clusters/{id} | Delete a cluster |
 | [**deleteClusterQueue**](ClustersApi.md#deleteclusterqueue) | **DELETE** /clusters/{id}/queues/{name} | Delete a scheduler queue |
 | [**getCluster**](ClustersApi.md#getcluster) | **GET** /clusters/{id} | Get a cluster |
+| [**getClusterGPUMetrics**](ClustersApi.md#getclustergpumetrics) | **GET** /clusters/{id}/gpu-metrics | Read the GPU metrics of a cluster |
 | [**getClusterKubeconfig**](ClustersApi.md#getclusterkubeconfig) | **GET** /clusters/{id}/kubeconfig | Get a kubeconfig for a cluster |
 | [**getClusterTrial**](ClustersApi.md#getclustertrial) | **GET** /clusters/trial | Whether this organization\&#39;s first Ray clusters are free |
 | [**kubernetesProxyGet**](ClustersApi.md#kubernetesproxyget) | **GET** /clusters/{id}/kubernetes/{path} | Kubernetes API (GET) |
@@ -89,7 +90,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **403** | &#x60;region_not_supported&#x60; — GPU.ai can\&#39;t provide this service in the caller\&#39;s country or region. Returned only for new spending (launches, deposits, key minting); reading, stopping and deleting resources are never refused, and support stays reachable.  |  -  |
-| **201** | Created. |  -  |
+| **201** | Created. |  * GPUAI-Warning -  <br>  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 
@@ -314,6 +315,85 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | The cluster. |  -  |
 | **404** | Error response (RFC 7807) |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getClusterGPUMetrics
+
+> GPUMetrics getClusterGPUMetrics(id, range)
+
+Read the GPU metrics of a cluster
+
+Utilization, memory, power, and temperature of every GPU of the cluster\&#39;s machines, from NVIDIA DCGM Exporter (one reading every 15 seconds, kept in Prometheus for 150 days), at most 300 points per GPU. Machines are named by their Kubernetes node (node-0 is the head). &#x60;enabled&#x60; is false on a deployment without GPU Observability. Requires the &#x60;instances:read&#x60; scope. 
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ClustersApi,
+} from '@gpuai/sdk';
+import type { GetClusterGPUMetricsRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ClustersApi(config);
+
+  const body = {
+    // string | The cluster\'s id.
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | How far back to look, 1m to 31d (default 1h). (optional)
+    range: 1h,
+  } satisfies GetClusterGPUMetricsRequest;
+
+  try {
+    const data = await api.getClusterGPUMetrics(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | The cluster\&#39;s id. | [Defaults to `undefined`] |
+| **range** | `string` | How far back to look, 1m to 31d (default 1h). | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**GPUMetrics**](GPUMetrics.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **404** | Not found, or not owned by the caller\&#39;s organization. |  -  |
+| **422** | The range is not valid. |  -  |
+| **502** | Metrics could not be read right now. |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 

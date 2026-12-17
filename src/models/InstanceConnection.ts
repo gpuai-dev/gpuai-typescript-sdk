@@ -61,7 +61,50 @@ export interface InstanceConnection {
      * @memberof InstanceConnection
      */
     terminalUrl?: string;
+    /**
+     * The machine's SSH host public keys (`<type> <base64>`, ed25519 first), recorded when it booted. Check the server's key against them to know you reached this machine. Omitted when none is on record (machines launched before keys were recorded, or without an SSH server).
+     * @type {Array<string>}
+     * @memberof InstanceConnection
+     */
+    hostKeys?: Array<string>;
+    /**
+     * How host_keys were learned. `attested` means the machine reported them itself at boot; `observed` means the platform read them through the tunnel.
+     * @type {InstanceConnectionHostKeySourceEnum}
+     * @memberof InstanceConnection
+     */
+    hostKeySource?: InstanceConnectionHostKeySourceEnum;
+    /**
+     * ssh_command with host key checking on. It writes host_keys to a known_hosts file of its own and connects with StrictHostKeyChecking=yes. Present only alongside host_keys. ssh_command is unchanged.
+     * @type {string}
+     * @memberof InstanceConnection
+     */
+    sshCommandVerified?: string;
+    /**
+     * Present with the value `changed` when the platform sees an SSH host key on the instance's port that is not one of host_keys. Omitted otherwise.
+     * @type {InstanceConnectionHostKeyStatusEnum}
+     * @memberof InstanceConnection
+     */
+    hostKeyStatus?: InstanceConnectionHostKeyStatusEnum;
 }
+
+
+/**
+ * @export
+ */
+export const InstanceConnectionHostKeySourceEnum = {
+    Attested: 'attested',
+    Observed: 'observed'
+} as const;
+export type InstanceConnectionHostKeySourceEnum = typeof InstanceConnectionHostKeySourceEnum[keyof typeof InstanceConnectionHostKeySourceEnum];
+
+/**
+ * @export
+ */
+export const InstanceConnectionHostKeyStatusEnum = {
+    Changed: 'changed'
+} as const;
+export type InstanceConnectionHostKeyStatusEnum = typeof InstanceConnectionHostKeyStatusEnum[keyof typeof InstanceConnectionHostKeyStatusEnum];
+
 
 /**
  * Check if a given object implements the InstanceConnection interface.
@@ -87,6 +130,10 @@ export function InstanceConnectionFromJSONTyped(json: any, ignoreDiscriminator: 
         'appUser': json['app_user'] == null ? undefined : json['app_user'],
         'appPassword': json['app_password'] == null ? undefined : json['app_password'],
         'terminalUrl': json['terminal_url'] == null ? undefined : json['terminal_url'],
+        'hostKeys': json['host_keys'] == null ? undefined : json['host_keys'],
+        'hostKeySource': json['host_key_source'] == null ? undefined : json['host_key_source'],
+        'sshCommandVerified': json['ssh_command_verified'] == null ? undefined : json['ssh_command_verified'],
+        'hostKeyStatus': json['host_key_status'] == null ? undefined : json['host_key_status'],
     };
 }
 
@@ -108,6 +155,10 @@ export function InstanceConnectionToJSONTyped(value?: InstanceConnection | null,
         'app_user': value['appUser'],
         'app_password': value['appPassword'],
         'terminal_url': value['terminalUrl'],
+        'host_keys': value['hostKeys'],
+        'host_key_source': value['hostKeySource'],
+        'ssh_command_verified': value['sshCommandVerified'],
+        'host_key_status': value['hostKeyStatus'],
     };
 }
 

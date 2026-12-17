@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { DedicatedIPUpdate } from './DedicatedIPUpdate';
+import {
+    DedicatedIPUpdateFromJSON,
+    DedicatedIPUpdateFromJSONTyped,
+    DedicatedIPUpdateToJSON,
+    DedicatedIPUpdateToJSONTyped,
+} from './DedicatedIPUpdate';
+
 /**
  * 
  * @export
@@ -25,6 +33,12 @@ export interface UpdateInstanceRequest {
      * @memberof UpdateInstanceRequest
      */
     name?: string;
+    /**
+     * 
+     * @type {DedicatedIPUpdate}
+     * @memberof UpdateInstanceRequest
+     */
+    dedicatedIp?: DedicatedIPUpdate;
 }
 
 /**
@@ -45,6 +59,7 @@ export function UpdateInstanceRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'name': json['name'] == null ? undefined : json['name'],
+        'dedicatedIp': json['dedicated_ip'] == null ? undefined : DedicatedIPUpdateFromJSON(json['dedicated_ip']),
     };
 }
 
@@ -60,6 +75,7 @@ export function UpdateInstanceRequestToJSONTyped(value?: UpdateInstanceRequest |
     return {
         
         'name': value['name'],
+        'dedicated_ip': DedicatedIPUpdateToJSON(value['dedicatedIp']),
     };
 }
 

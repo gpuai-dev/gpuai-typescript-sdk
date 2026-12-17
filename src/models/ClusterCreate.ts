@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { StorageMountSpec } from './StorageMountSpec';
+import {
+    StorageMountSpecFromJSON,
+    StorageMountSpecFromJSONTyped,
+    StorageMountSpecToJSON,
+    StorageMountSpecToJSONTyped,
+} from './StorageMountSpec';
+
 /**
  * 
  * @export
@@ -73,6 +81,12 @@ export interface ClusterCreate {
      * @memberof ClusterCreate
      */
     maxPricePerHour?: number;
+    /**
+     * Storage buckets to mount on every machine of the cluster as shared folders, at most 8, each at a path under /mnt/storage. Returns 422 `validation_failed` for a bucket the organization does not have, a bad path, or where Storage is not enabled for the account. When the cluster is created but the folders could not be attached, the 201 response carries the `GPUAI-Warning` header.
+     * @type {Array<StorageMountSpec>}
+     * @memberof ClusterCreate
+     */
+    mounts?: Array<StorageMountSpec>;
 }
 
 
@@ -114,6 +128,7 @@ export function ClusterCreateFromJSONTyped(json: any, ignoreDiscriminator: boole
         'placement': json['placement'] == null ? undefined : json['placement'],
         'idleTimeout': json['idle_timeout'] == null ? undefined : json['idle_timeout'],
         'maxPricePerHour': json['max_price_per_hour'] == null ? undefined : json['max_price_per_hour'],
+        'mounts': json['mounts'] == null ? undefined : ((json['mounts'] as Array<any>).map(StorageMountSpecFromJSON)),
     };
 }
 
@@ -137,6 +152,7 @@ export function ClusterCreateToJSONTyped(value?: ClusterCreate | null, ignoreDis
         'placement': value['placement'],
         'idle_timeout': value['idleTimeout'],
         'max_price_per_hour': value['maxPricePerHour'],
+        'mounts': value['mounts'] == null ? undefined : ((value['mounts'] as Array<any>).map(StorageMountSpecToJSON)),
     };
 }
 

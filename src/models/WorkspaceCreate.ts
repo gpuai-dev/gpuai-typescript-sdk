@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { StorageMountSpec } from './StorageMountSpec';
+import {
+    StorageMountSpecFromJSON,
+    StorageMountSpecFromJSONTyped,
+    StorageMountSpecToJSON,
+    StorageMountSpecToJSONTyped,
+} from './StorageMountSpec';
+
 /**
  * 
  * @export
@@ -61,6 +69,12 @@ export interface WorkspaceCreate {
      * @memberof WorkspaceCreate
      */
     offeringId?: string;
+    /**
+     * Storage buckets to mount in the workspace as shared folders, at most 8. A workspace with shared folders runs on virtual machines only. Returns 422 `validation_failed` for a bucket the organization does not have, a bad path, or where Storage is not enabled for the account. When the workspace is created but the folders could not be attached, the 201 response carries the `GPUAI-Warning` header.
+     * @type {Array<StorageMountSpec>}
+     * @memberof WorkspaceCreate
+     */
+    mounts?: Array<StorageMountSpec>;
 }
 
 /**
@@ -89,6 +103,7 @@ export function WorkspaceCreateFromJSONTyped(json: any, ignoreDiscriminator: boo
         'idleTimeout': json['idle_timeout'] == null ? undefined : json['idle_timeout'],
         'maxPricePerHour': json['max_price_per_hour'] == null ? undefined : json['max_price_per_hour'],
         'offeringId': json['offering_id'] == null ? undefined : json['offering_id'],
+        'mounts': json['mounts'] == null ? undefined : ((json['mounts'] as Array<any>).map(StorageMountSpecFromJSON)),
     };
 }
 
@@ -110,6 +125,7 @@ export function WorkspaceCreateToJSONTyped(value?: WorkspaceCreate | null, ignor
         'idle_timeout': value['idleTimeout'],
         'max_price_per_hour': value['maxPricePerHour'],
         'offering_id': value['offeringId'],
+        'mounts': value['mounts'] == null ? undefined : ((value['mounts'] as Array<any>).map(StorageMountSpecToJSON)),
     };
 }
 

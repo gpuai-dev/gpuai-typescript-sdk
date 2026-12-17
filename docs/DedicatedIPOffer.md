@@ -30,7 +30,7 @@ const example = {
   "allowedPorts": 80,443,
   "defaultPorts": [80, 443],
   "maxPorts": 8,
-  "hourlyFee": 0.01,
+  "hourlyFee": 0.03,
   "transferPricePerGb": 0.12,
   "transferIncludedGb": 0,
   "transferCapGb": 500,

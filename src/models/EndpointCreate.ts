@@ -50,7 +50,7 @@ export interface EndpointCreate {
      */
     maxReplicas?: number;
     /**
-     * Seconds without a request before a machine is released. Default 300.
+     * Seconds traffic must stay lower before machines are removed, and without a request before the last one is released. Default 300.
      * @type {number}
      * @memberof EndpointCreate
      */

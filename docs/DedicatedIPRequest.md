@@ -8,6 +8,7 @@ Requests a dedicated public IPv4 address for the instance. Send an empty object 
 Name | Type
 ------------ | -------------
 `ports` | Array&lt;number&gt;
+`proxyProtocolPorts` | Array&lt;number&gt;
 
 ## Example
 
@@ -17,6 +18,7 @@ import type { DedicatedIPRequest } from '@gpuai/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "ports": [80, 443],
+  "proxyProtocolPorts": [443],
 } satisfies DedicatedIPRequest
 
 console.log(example)

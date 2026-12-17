@@ -20,13 +20,13 @@ import { mapValues } from '../runtime';
  */
 export interface CreateCardDepositRequest {
     /**
-     * Amount in USD cents. Minimum 500 ($5.00).
+     * Amount in USD cents. Minimum 2500 ($25.00).
      * @type {number}
      * @memberof CreateCardDepositRequest
      */
     amountCents: number;
     /**
-     * A saved card id from `GET /billing/payment-methods`. Omit to charge the default card (the one auto-pay uses).
+     * A saved card id from `GET /billing/payment-methods`. Omit to charge the default card (the one auto top up uses).
      * 
      * @type {string}
      * @memberof CreateCardDepositRequest

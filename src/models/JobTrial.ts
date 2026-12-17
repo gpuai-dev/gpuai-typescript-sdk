@@ -32,7 +32,7 @@ export interface JobTrial {
      */
     eligible: boolean;
     /**
-     * Why the organization is not eligible. Omitted when eligible.
+     * Why the organization is not eligible. Omitted when eligible. `deposit_required` means it has not yet paid the deployment's minimum deposit.
      * @type {JobTrialReasonEnum}
      * @memberof JobTrial
      */
@@ -56,7 +56,7 @@ export interface JobTrial {
      */
     remainingCents: number;
     /**
-     * The line to show the user, e.g. "Your first jobs are free, up to $10." Omitted when not eligible.
+     * The line to show the user, e.g. "Your first jobs are free, up to $10." For `deposit_required` it says what to deposit. Omitted otherwise when not eligible.
      * @type {string}
      * @memberof JobTrial
      */
@@ -91,7 +91,8 @@ export const JobTrialReasonEnum = {
     ExistingUser: 'existing_user',
     Internal: 'internal',
     Frozen: 'frozen',
-    LinkedAccount: 'linked_account'
+    LinkedAccount: 'linked_account',
+    DepositRequired: 'deposit_required'
 } as const;
 export type JobTrialReasonEnum = typeof JobTrialReasonEnum[keyof typeof JobTrialReasonEnum];
 

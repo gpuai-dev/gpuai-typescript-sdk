@@ -109,6 +109,12 @@ export interface Pricing {
      * @memberof Pricing
      */
     capacityClass?: PricingCapacityClassEnum;
+    /**
+     * Opaque identifier of this exact offering. Pass it as `offering_id` on POST /v1/instances to pin a launch to this row, so the launch never lands on a different or pricier one. It is not stable over time. It changes when the underlying offer changes, and a pin whose offering has left the catalog fails with `offering_unavailable` instead of placing elsewhere. Read it from a fresh GET /v1/pricing shortly before launching.
+     * @type {string}
+     * @memberof Pricing
+     */
+    offeringId?: string;
 }
 
 
@@ -172,6 +178,7 @@ export function PricingFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
         'diskConfigurable': json['disk_configurable'] == null ? undefined : json['disk_configurable'],
         'diskPricePerGbHour': json['disk_price_per_gb_hour'] == null ? undefined : json['disk_price_per_gb_hour'],
         'capacityClass': json['capacity_class'] == null ? undefined : json['capacity_class'],
+        'offeringId': json['offering_id'] == null ? undefined : json['offering_id'],
     };
 }
 
@@ -201,6 +208,7 @@ export function PricingToJSONTyped(value?: Pricing | null, ignoreDiscriminator: 
         'disk_configurable': value['diskConfigurable'],
         'disk_price_per_gb_hour': value['diskPricePerGbHour'],
         'capacity_class': value['capacityClass'],
+        'offering_id': value['offeringId'],
     };
 }
 

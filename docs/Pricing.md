@@ -21,6 +21,7 @@ Name | Type
 `diskConfigurable` | boolean
 `diskPricePerGbHour` | number
 `capacityClass` | string
+`offeringId` | string
 
 ## Example
 
@@ -44,6 +45,7 @@ const example = {
   "diskConfigurable": null,
   "diskPricePerGbHour": null,
   "capacityClass": null,
+  "offeringId": null,
 } satisfies Pricing
 
 console.log(example)

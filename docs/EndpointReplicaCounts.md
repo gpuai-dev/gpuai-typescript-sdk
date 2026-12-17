@@ -8,6 +8,8 @@ Name | Type
 ------------ | -------------
 `starting` | number
 `ready` | number
+`draining` | number
+`desired` | number
 
 ## Example
 
@@ -18,6 +20,8 @@ import type { EndpointReplicaCounts } from '@gpuai/sdk'
 const example = {
   "starting": null,
   "ready": null,
+  "draining": null,
+  "desired": null,
 } satisfies EndpointReplicaCounts
 
 console.log(example)

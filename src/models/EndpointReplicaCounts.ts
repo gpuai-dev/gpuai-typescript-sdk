@@ -26,11 +26,23 @@ export interface EndpointReplicaCounts {
      */
     starting: number;
     /**
-     * 
+     * Machines serving, draining ones included.
      * @type {number}
      * @memberof EndpointReplicaCounts
      */
     ready: number;
+    /**
+     * Machines being removed. They take no new requests and are released when their requests finish.
+     * @type {number}
+     * @memberof EndpointReplicaCounts
+     */
+    draining: number;
+    /**
+     * How many machines the autoscaler is scaling to.
+     * @type {number}
+     * @memberof EndpointReplicaCounts
+     */
+    desired: number;
 }
 
 /**
@@ -39,6 +51,8 @@ export interface EndpointReplicaCounts {
 export function instanceOfEndpointReplicaCounts(value: object): value is EndpointReplicaCounts {
     if (!('starting' in value) || value['starting'] === undefined) return false;
     if (!('ready' in value) || value['ready'] === undefined) return false;
+    if (!('draining' in value) || value['draining'] === undefined) return false;
+    if (!('desired' in value) || value['desired'] === undefined) return false;
     return true;
 }
 
@@ -54,6 +68,8 @@ export function EndpointReplicaCountsFromJSONTyped(json: any, ignoreDiscriminato
         
         'starting': json['starting'],
         'ready': json['ready'],
+        'draining': json['draining'],
+        'desired': json['desired'],
     };
 }
 
@@ -70,6 +86,8 @@ export function EndpointReplicaCountsToJSONTyped(value?: EndpointReplicaCounts |
         
         'starting': value['starting'],
         'ready': value['ready'],
+        'draining': value['draining'],
+        'desired': value['desired'],
     };
 }
 

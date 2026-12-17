@@ -15,6 +15,7 @@ Name | Type
 `placement` | string
 `idleTimeout` | number
 `maxPricePerHour` | number
+`mounts` | [Array&lt;StorageMountSpec&gt;](StorageMountSpec.md)
 
 ## Example
 
@@ -32,6 +33,7 @@ const example = {
   "placement": null,
   "idleTimeout": null,
   "maxPricePerHour": null,
+  "mounts": null,
 } satisfies ClusterCreate
 
 console.log(example)

@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface CreateCardCheckoutRequest {
     /**
-     * Amount in USD cents. Minimum 500 ($5.00).
+     * Amount in USD cents. Minimum 2500 ($25.00).
      * @type {number}
      * @memberof CreateCardCheckoutRequest
      */

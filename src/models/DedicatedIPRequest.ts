@@ -25,6 +25,12 @@ export interface DedicatedIPRequest {
      * @memberof DedicatedIPRequest
      */
     ports?: Array<number>;
+    /**
+     * Forwarded ports to turn PROXY protocol v2 on for. Each must be one of the forwarded ports. Without it the server on the instance sees every connection come from 127.0.0.1; with it each connection starts with a PROXY protocol v2 header carrying the real client address. Off by default. Your server must accept PROXY protocol v2 headers on this port, otherwise connections will fail. Change it later with PATCH /instances/{id}.
+     * @type {Array<number>}
+     * @memberof DedicatedIPRequest
+     */
+    proxyProtocolPorts?: Array<number>;
 }
 
 /**
@@ -45,6 +51,7 @@ export function DedicatedIPRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'ports': json['ports'] == null ? undefined : json['ports'],
+        'proxyProtocolPorts': json['proxy_protocol_ports'] == null ? undefined : json['proxy_protocol_ports'],
     };
 }
 
@@ -60,6 +67,7 @@ export function DedicatedIPRequestToJSONTyped(value?: DedicatedIPRequest | null,
     return {
         
         'ports': value['ports'],
+        'proxy_protocol_ports': value['proxyProtocolPorts'],
     };
 }
 

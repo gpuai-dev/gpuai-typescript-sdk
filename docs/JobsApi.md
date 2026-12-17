@@ -8,6 +8,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**createJob**](JobsApi.md#createjob) | **POST** /jobs | Submit a job |
 | [**createJobInput**](JobsApi.md#createjobinput) | **POST** /jobs/inputs | Upload a file for a job to read |
 | [**getJob**](JobsApi.md#getjob) | **GET** /jobs/{id} | Get a job |
+| [**getJobGPUMetrics**](JobsApi.md#getjobgpumetrics) | **GET** /jobs/{id}/gpu-metrics | Read the GPU metrics of a job |
 | [**getJobLogs**](JobsApi.md#getjoblogs) | **GET** /jobs/{id}/logs | Read a job\&#39;s output |
 | [**getJobOutputs**](JobsApi.md#getjoboutputs) | **GET** /jobs/{id}/outputs | Download what a job wrote to /outputs |
 | [**getJobTelemetry**](JobsApi.md#getjobtelemetry) | **GET** /jobs/{id}/telemetry | Read a job\&#39;s GPU memory telemetry |
@@ -317,6 +318,85 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | The job does not exist or is not owned by the caller\&#39;s organization. |  -  |
+| **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
+| **0** | Error response (RFC 7807) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getJobGPUMetrics
+
+> GPUMetrics getJobGPUMetrics(id, range)
+
+Read the GPU metrics of a job
+
+Utilization, memory, power, and temperature of the GPU the job ran on, from NVIDIA DCGM Exporter on the machine (one reading every 15 seconds, kept in Prometheus for 150 days), from the job\&#39;s first start to its end or now, at most 300 points per GPU. &#x60;enabled&#x60; is false on a deployment without GPU Observability. Requires the &#x60;instances:read&#x60; scope. 
+
+### Example
+
+```ts
+import {
+  Configuration,
+  JobsApi,
+} from '@gpuai/sdk';
+import type { GetJobGPUMetricsRequest } from '@gpuai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @gpuai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new JobsApi(config);
+
+  const body = {
+    // string | The job id.
+    id: id_example,
+    // string | Only the newest part of the run, such as 15m, 1h, or 7d (1m to 31d). (optional)
+    range: 1h,
+  } satisfies GetJobGPUMetricsRequest;
+
+  try {
+    const data = await api.getJobGPUMetrics(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | The job id. | [Defaults to `undefined`] |
+| **range** | `string` | Only the newest part of the run, such as 15m, 1h, or 7d (1m to 31d). | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**GPUMetrics**](GPUMetrics.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **404** | Not found, or not owned by the caller\&#39;s organization. |  -  |
+| **422** | The range is not valid. |  -  |
+| **502** | Metrics could not be read right now. |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 | **0** | Error response (RFC 7807) |  -  |
 

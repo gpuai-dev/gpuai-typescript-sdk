@@ -478,7 +478,8 @@ export class InstancesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an instance (rename only in v1)
+     * Renames the instance, and on an instance with a dedicated IP sets which of its ports have PROXY protocol v2 on (`dedicated_ip.proxy_protocol_ports`). A request that sends `dedicated_ip` without `name` leaves the name as it is. Refused with 409 `dedicated_ip_not_attached` when the instance has no active dedicated IP, and 422 when a listed port is not one the dedicated IP forwards.
+     * Update an instance (name, and dedicated IP PROXY protocol)
      */
     async updateInstanceRaw(requestParameters: UpdateInstanceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Instance>> {
         const requestOptions = await this.updateInstanceRequestOpts(requestParameters);
@@ -488,7 +489,8 @@ export class InstancesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an instance (rename only in v1)
+     * Renames the instance, and on an instance with a dedicated IP sets which of its ports have PROXY protocol v2 on (`dedicated_ip.proxy_protocol_ports`). A request that sends `dedicated_ip` without `name` leaves the name as it is. Refused with 409 `dedicated_ip_not_attached` when the instance has no active dedicated IP, and 422 when a listed port is not one the dedicated IP forwards.
+     * Update an instance (name, and dedicated IP PROXY protocol)
      */
     async updateInstance(requestParameters: UpdateInstanceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Instance> {
         const response = await this.updateInstanceRaw(requestParameters, initOverrides);

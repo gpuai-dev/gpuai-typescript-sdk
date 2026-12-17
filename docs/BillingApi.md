@@ -88,7 +88,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **400** | &#x60;validation-error&#x60; — amount below $5.00. |  -  |
+| **400** | &#x60;validation-error&#x60; — amount below $25.00. |  -  |
 | **403** | &#x60;forbidden&#x60; — not an organization admin. &#x60;org-frozen&#x60; — the organization cannot add funds. |  -  |
 | **422** | &#x60;card-topup-limit&#x60; — over the per-charge limit. |  -  |
 | **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
@@ -167,7 +167,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Charged, processing, or awaiting 3-D Secure. |  -  |
-| **400** | &#x60;validation-error&#x60; — amount below $5.00. &#x60;idempotency-key-required&#x60; — no Idempotency-Key header. |  -  |
+| **400** | &#x60;validation-error&#x60; — amount below $25.00. &#x60;idempotency-key-required&#x60; — no Idempotency-Key header. |  -  |
 | **402** | &#x60;card-declined&#x60; — the issuer declined; nothing was charged. |  -  |
 | **403** | &#x60;insufficient_scope&#x60; — the key lacks &#x60;payments:write&#x60;. &#x60;forbidden&#x60; — not an organization admin. &#x60;org-frozen&#x60; — the organization cannot add funds. &#x60;region_not_supported&#x60; — GPU.ai can\&#39;t provide this service in the caller\&#39;s country or region. |  -  |
 | **409** | &#x60;no-saved-card&#x60; — no (matching) saved card; use &#x60;POST /billing/deposits/card/checkout&#x60; once to save one. &#x60;idempotency-key-used&#x60; — this key belongs to a top-up that already failed. |  -  |
@@ -336,7 +336,7 @@ example().catch(console.error);
 
 Get the org credit balance
 
-Returns the organization\&#39;s credit balance, its auto-pay configuration, and the live burn rate. Requires the &#x60;billing:read&#x60; scope. The organization is taken from the authenticated API key, never from a parameter.  Divide &#x60;balance_cents&#x60; by &#x60;burn_cents_per_hour&#x60; for the remaining runway in hours. The quotient is undefined in three cases a caller must keep apart: &#x60;burn_cents_per_hour&#x60; is 0 (nothing running, so the balance funds unbounded idle time), it is &#x60;null&#x60; (the burn rate could not be determined — NOT the same as idle), or the balance is already at or below zero.  This is the balance itself — for spend against a configured cap see &#x60;/billing/spending-limit&#x60;, and for past consumption see &#x60;/usage&#x60;.  &#x60;runway_hours&#x60; does that division for you, adding serverless inference spend over the last hour to the burn. While it is under the low-balance threshold (2 hours by default) and auto-pay is off or failing, every authenticated response carries the &#x60;GPUAI-Balance-Warning&#x60; header. 
+Returns the organization\&#39;s credit balance, its auto top up configuration (the &#x60;auto_pay_*&#x60; fields), and the live burn rate. Requires the &#x60;billing:read&#x60; scope. The organization is taken from the authenticated API key, never from a parameter.  Divide &#x60;balance_cents&#x60; by &#x60;burn_cents_per_hour&#x60; for the remaining runway in hours. The quotient is undefined in three cases a caller must keep apart: &#x60;burn_cents_per_hour&#x60; is 0 (nothing running, so the balance funds unbounded idle time), it is &#x60;null&#x60; (the burn rate could not be determined — NOT the same as idle), or the balance is already at or below zero.  This is the balance itself — for spend against a configured cap see &#x60;/billing/spending-limit&#x60;, and for past consumption see &#x60;/usage&#x60;.  &#x60;runway_hours&#x60; does that division for you, adding serverless inference spend over the last hour to the burn. While it is under the low-balance threshold (2 hours by default) and auto top up is off or failing, every authenticated response carries the &#x60;GPUAI-Balance-Warning&#x60; header. 
 
 ### Example
 
@@ -746,7 +746,7 @@ This endpoint does not need any parameter.
 
 List invoices
 
-Returns the organization\&#39;s invoices, newest first. Every payment (card purchase, auto-pay top up, stablecoin deposit) has one; promotional credit does not. Requires the &#x60;billing:read&#x60; scope. 
+Returns the organization\&#39;s invoices, newest first. Every payment (card purchase, auto top up, stablecoin deposit) has one; promotional credit does not. Requires the &#x60;billing:read&#x60; scope. 
 
 ### Example
 

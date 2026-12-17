@@ -27,6 +27,7 @@ Name | Type
 `ports` | [Array&lt;CreateInstanceRequestPortsInner&gt;](CreateInstanceRequestPortsInner.md)
 `dedicatedIp` | [DedicatedIPRequest](DedicatedIPRequest.md)
 `secrets` | Array&lt;string&gt;
+`mounts` | [Array&lt;StorageMountSpec&gt;](StorageMountSpec.md)
 
 ## Example
 
@@ -56,6 +57,7 @@ const example = {
   "ports": null,
   "dedicatedIp": null,
   "secrets": null,
+  "mounts": null,
 } satisfies CreateInstanceRequest
 
 console.log(example)

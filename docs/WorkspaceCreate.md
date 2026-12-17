@@ -13,6 +13,7 @@ Name | Type
 `idleTimeout` | number
 `maxPricePerHour` | number
 `offeringId` | string
+`mounts` | [Array&lt;StorageMountSpec&gt;](StorageMountSpec.md)
 
 ## Example
 
@@ -28,6 +29,7 @@ const example = {
   "idleTimeout": null,
   "maxPricePerHour": null,
   "offeringId": null,
+  "mounts": null,
 } satisfies WorkspaceCreate
 
 console.log(example)

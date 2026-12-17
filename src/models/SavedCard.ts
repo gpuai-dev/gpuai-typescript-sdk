@@ -50,7 +50,7 @@ export interface SavedCard {
      */
     expYear: number;
     /**
-     * The card auto-pay and an unqualified card top-up charge.
+     * The card auto top up and an unqualified card top-up charge.
      * @type {boolean}
      * @memberof SavedCard
      */

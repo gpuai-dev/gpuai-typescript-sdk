@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `name` | string
+`dedicatedIp` | [DedicatedIPUpdate](DedicatedIPUpdate.md)
 
 ## Example
 
@@ -16,6 +17,7 @@ import type { UpdateInstanceRequest } from '@gpuai/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "name": null,
+  "dedicatedIp": null,
 } satisfies UpdateInstanceRequest
 
 console.log(example)

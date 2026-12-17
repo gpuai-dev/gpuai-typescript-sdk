@@ -39,6 +39,11 @@ import {
     EndpointListToJSON,
 } from '../models/EndpointList';
 import {
+    type EndpointUpdate,
+    EndpointUpdateFromJSON,
+    EndpointUpdateToJSON,
+} from '../models/EndpointUpdate';
+import {
     type OpenAIErrorEnvelope,
     OpenAIErrorEnvelopeFromJSON,
     OpenAIErrorEnvelopeToJSON,
@@ -73,6 +78,11 @@ export interface GetEndpointRequest {
 
 export interface ListEndpointModelsRequest {
     id: string;
+}
+
+export interface UpdateEndpointRequest {
+    id: string;
+    endpointUpdate: EndpointUpdate;
 }
 
 /**
@@ -475,6 +485,71 @@ export class EndpointsApi extends runtime.BaseAPI {
      */
     async listEndpoints(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EndpointList> {
         const response = await this.listEndpointsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateEndpoint without sending the request
+     */
+    async updateEndpointRequestOpts(requestParameters: UpdateEndpointRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling updateEndpoint().'
+            );
+        }
+
+        if (requestParameters['endpointUpdate'] == null) {
+            throw new runtime.RequiredError(
+                'endpointUpdate',
+                'Required parameter "endpointUpdate" was null or undefined when calling updateEndpoint().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/endpoints/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EndpointUpdateToJSON(requestParameters['endpointUpdate']),
+        };
+    }
+
+    /**
+     * Changes min_replicas, max_replicas, idle_timeout, target_concurrency, or max_price_per_hour. Omitted fields keep their value. The autoscaler applies the change within seconds: a higher min_replicas starts machines, and a lower max_replicas drains the extra ones. A new max_price_per_hour applies to machines started after the change. Requires the `functions:write` scope.
+     * Change a model endpoint\'s autoscaling settings
+     */
+    async updateEndpointRaw(requestParameters: UpdateEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Endpoint>> {
+        const requestOptions = await this.updateEndpointRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => EndpointFromJSON(jsonValue));
+    }
+
+    /**
+     * Changes min_replicas, max_replicas, idle_timeout, target_concurrency, or max_price_per_hour. Omitted fields keep their value. The autoscaler applies the change within seconds: a higher min_replicas starts machines, and a lower max_replicas drains the extra ones. A new max_price_per_hour applies to machines started after the change. Requires the `functions:write` scope.
+     * Change a model endpoint\'s autoscaling settings
+     */
+    async updateEndpoint(requestParameters: UpdateEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Endpoint> {
+        const response = await this.updateEndpointRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

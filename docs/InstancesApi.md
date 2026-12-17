@@ -10,7 +10,7 @@ All URIs are relative to *https://api.gpu.ai/v1*
 | [**getInstance**](InstancesApi.md#getinstance) | **GET** /instances/{id} | Get an instance |
 | [**getInstanceGpuSuggestion**](InstancesApi.md#getinstancegpusuggestion) | **GET** /instances/{id}/gpu-suggestion | Suggest a lower-priced GPU for an instance |
 | [**listInstances**](InstancesApi.md#listinstances) | **GET** /instances | List instances |
-| [**updateInstance**](InstancesApi.md#updateinstanceoperation) | **PATCH** /instances/{id} | Update an instance (rename only in v1) |
+| [**updateInstance**](InstancesApi.md#updateinstanceoperation) | **PATCH** /instances/{id} | Update an instance (name, and dedicated IP PROXY protocol) |
 
 
 
@@ -468,7 +468,9 @@ example().catch(console.error);
 
 > Instance updateInstance(id, updateInstanceRequest, idempotencyKey)
 
-Update an instance (rename only in v1)
+Update an instance (name, and dedicated IP PROXY protocol)
+
+Renames the instance, and on an instance with a dedicated IP sets which of its ports have PROXY protocol v2 on (&#x60;dedicated_ip.proxy_protocol_ports&#x60;). A request that sends &#x60;dedicated_ip&#x60; without &#x60;name&#x60; leaves the name as it is. Refused with 409 &#x60;dedicated_ip_not_attached&#x60; when the instance has no active dedicated IP, and 422 when a listed port is not one the dedicated IP forwards.
 
 ### Example
 

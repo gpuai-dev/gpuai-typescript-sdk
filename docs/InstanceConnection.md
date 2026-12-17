@@ -13,6 +13,10 @@ Name | Type
 `appUser` | string
 `appPassword` | string
 `terminalUrl` | string
+`hostKeys` | Array&lt;string&gt;
+`hostKeySource` | string
+`sshCommandVerified` | string
+`hostKeyStatus` | string
 
 ## Example
 
@@ -28,6 +32,10 @@ const example = {
   "appUser": null,
   "appPassword": null,
   "terminalUrl": null,
+  "hostKeys": null,
+  "hostKeySource": null,
+  "sshCommandVerified": null,
+  "hostKeyStatus": null,
 } satisfies InstanceConnection
 
 console.log(example)

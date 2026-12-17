@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type GPUMetrics,
+    GPUMetricsFromJSON,
+    GPUMetricsToJSON,
+} from '../models/GPUMetrics';
+import {
     type Job,
     JobFromJSON,
     JobToJSON,
@@ -85,6 +90,11 @@ export interface CreateJobInputRequest {
 
 export interface GetJobRequest {
     id: string;
+}
+
+export interface GetJobGPUMetricsRequest {
+    id: string;
+    range?: string;
 }
 
 export interface GetJobLogsRequest {
@@ -346,6 +356,65 @@ export class JobsApi extends runtime.BaseAPI {
      */
     async getJob(requestParameters: GetJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Job> {
         const response = await this.getJobRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getJobGPUMetrics without sending the request
+     */
+    async getJobGPUMetricsRequestOpts(requestParameters: GetJobGPUMetricsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getJobGPUMetrics().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['range'] != null) {
+            queryParameters['range'] = requestParameters['range'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/jobs/{id}/gpu-metrics`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Utilization, memory, power, and temperature of the GPU the job ran on, from NVIDIA DCGM Exporter on the machine (one reading every 15 seconds, kept in Prometheus for 150 days), from the job\'s first start to its end or now, at most 300 points per GPU. `enabled` is false on a deployment without GPU Observability. Requires the `instances:read` scope. 
+     * Read the GPU metrics of a job
+     */
+    async getJobGPUMetricsRaw(requestParameters: GetJobGPUMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GPUMetrics>> {
+        const requestOptions = await this.getJobGPUMetricsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GPUMetricsFromJSON(jsonValue));
+    }
+
+    /**
+     * Utilization, memory, power, and temperature of the GPU the job ran on, from NVIDIA DCGM Exporter on the machine (one reading every 15 seconds, kept in Prometheus for 150 days), from the job\'s first start to its end or now, at most 300 points per GPU. `enabled` is false on a deployment without GPU Observability. Requires the `instances:read` scope. 
+     * Read the GPU metrics of a job
+     */
+    async getJobGPUMetrics(requestParameters: GetJobGPUMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GPUMetrics> {
+        const response = await this.getJobGPUMetricsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

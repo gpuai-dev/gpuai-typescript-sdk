@@ -32,7 +32,7 @@ export interface SoftwareTrial {
      */
     eligible: boolean;
     /**
-     * Why the organization is not eligible. Omitted when eligible.
+     * Why the organization is not eligible. Omitted when eligible. `deposit_required` means it has not yet paid the deployment's minimum deposit.
      * @type {SoftwareTrialReasonEnum}
      * @memberof SoftwareTrial
      */
@@ -56,7 +56,7 @@ export interface SoftwareTrial {
      */
     remainingCents: number;
     /**
-     * The line to show the user, e.g. "Your first Ray clusters are free, up to $10." Omitted when not eligible.
+     * The line to show the user, e.g. "Your first Ray clusters are free, up to $10." For `deposit_required` it says what to deposit. Omitted otherwise when not eligible.
      * @type {string}
      * @memberof SoftwareTrial
      */
@@ -72,7 +72,8 @@ export const SoftwareTrialReasonEnum = {
     ExistingUser: 'existing_user',
     Internal: 'internal',
     Frozen: 'frozen',
-    LinkedAccount: 'linked_account'
+    LinkedAccount: 'linked_account',
+    DepositRequired: 'deposit_required'
 } as const;
 export type SoftwareTrialReasonEnum = typeof SoftwareTrialReasonEnum[keyof typeof SoftwareTrialReasonEnum];
 
